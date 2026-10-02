@@ -123,12 +123,17 @@ link_item "$ROOT_DIR/local/bin/hypridle-lock"     "$HOME/.local/bin/hypridle-loc
 link_item "$ROOT_DIR/local/bin/hypridle-suspend"  "$HOME/.local/bin/hypridle-suspend"
 link_item "$ROOT_DIR/local/bin/alarm-manager"    "$HOME/.local/bin/alarm-manager"
 link_item "$ROOT_DIR/local/bin/alarm-runner"     "$HOME/.local/bin/alarm-runner"
+link_item "$ROOT_DIR/local/bin/hibernate.sh"     "$HOME/.local/bin/hibernate.sh"
+
+chmod +x "$ROOT_DIR"/local/bin/* 2>/dev/null || true
 
 # -----------------------------
 # ~/.local/share
 # -----------------------------
 link_item "$ROOT_DIR/local/share/power-menu" "$HOME/.local/share/power-menu"
 link_item "$ROOT_DIR/local/share/wifi-menu"  "$HOME/.local/share/wifi-menu"
+
+chmod +x "$ROOT_DIR"/local/share/power-menu/*.sh "$ROOT_DIR"/local/share/wifi-menu/*.sh 2>/dev/null || true
 
 echo
 echo "======================================"

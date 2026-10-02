@@ -17,3 +17,11 @@ hl.monitor({
     position = "1920x0",
     scale    = 1,
 })
+
+-- Fallback for any other display / new machine
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = 1,
+})
