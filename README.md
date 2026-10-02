@@ -48,8 +48,6 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   │   ├── current-theme.conf
 │   │   ├── dark-theme.auto.conf
 │   │   └── kitty.conf
-│   ├── mako
-│   │   └── config
 │   ├── mpv
 │   │   ├── input.conf
 │   │   ├── mpv.conf
@@ -159,7 +157,6 @@ setup.sh
 - Hyprsunset
 - Waybar
 - Sway Notification Center (`swaync`)
-- Mako
 - Wlogout
 - Fuzzel
 

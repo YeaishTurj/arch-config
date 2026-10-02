@@ -50,7 +50,6 @@ sddm
 waybar
 fuzzel
 swaync
-mako
 xdg-desktop-portal-hyprland
 xdg-utils
 grim
