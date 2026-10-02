@@ -5,16 +5,26 @@ google-chrome
 # Development
 visual-studio-code-bin
 antigravity-ide
+bruno-bin
+puku-editor-bin
+k6
 
-# Launcher
-walker-bin
+# Display Manager
+sddm-sugar-candy-git
+
+# Launcher / Menus
+wlogout
+iwgtk
 
 # Input Method
 ibus-avro-git
 
-# Themes & Appearance
-catppuccin-gtk-theme-mocha
-kvantum-theme-catppuccin-git
-
 # Audio
 pwvucontrol
+
+# File Transfer
+localsend-bin
+xdman_gtk
+
+# AUR Helper
+yay

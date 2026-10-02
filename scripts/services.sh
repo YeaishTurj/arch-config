@@ -7,6 +7,7 @@ echo "==> Enabling system services..."
 # System services
 sudo systemctl enable NetworkManager.service
 sudo systemctl enable bluetooth.service
+sudo systemctl enable sddm.service
 sudo usermod -aG docker "$USER"
 
 echo "==> Enabling user services..."

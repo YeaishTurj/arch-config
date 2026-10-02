@@ -21,6 +21,8 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 .
 ├── aur.txt
 ├── dotfiles
+│   ├── fastfetch
+│   │   └── config.jsonc
 │   ├── fuzzel
 │   │   └── fuzzel.ini
 │   ├── hypr
@@ -46,6 +48,8 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   │   ├── current-theme.conf
 │   │   ├── dark-theme.auto.conf
 │   │   └── kitty.conf
+│   ├── mako
+│   │   └── config
 │   ├── mpv
 │   │   ├── input.conf
 │   │   ├── mpv.conf
@@ -64,6 +68,8 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │       └── zathurarc
 ├── local
 │   ├── bin
+│   │   ├── alarm-manager
+│   │   ├── alarm-runner
 │   │   ├── hypridle-dpms
 │   │   ├── hypridle-lock
 │   │   └── hypridle-suspend
@@ -153,12 +159,14 @@ setup.sh
 - Hyprsunset
 - Waybar
 - Sway Notification Center (`swaync`)
+- Mako
 - Wlogout
 - Fuzzel
 
 ### Applications
 
 - Kitty
+- Fastfetch
 - MPV
 - Zathura
 

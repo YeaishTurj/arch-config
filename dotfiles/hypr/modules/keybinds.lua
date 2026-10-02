@@ -52,7 +52,7 @@ hl.bind(mainMod .. " + RETURN",
 )
 
 --------------------------------------------------
--- WORKSPACE NAVIGATION / WINDOW FOCUS
+-- WORKSPACE NAVIGATION
 --------------------------------------------------
 
 -- Previous workspace
@@ -65,13 +65,24 @@ hl.bind(mainMod .. " + right",
     hl.dsp.focus({ workspace = "+1" })
 )
 
--- Focus window above
-hl.bind(mainMod .. " + up",
+--------------------------------------------------
+-- WINDOW FOCUS
+--------------------------------------------------
+
+-- Ctrl + Alt + Arrow
+hl.bind("CTRL + ALT + left",
+    hl.dsp.focus({ direction = "left" })
+)
+
+hl.bind("CTRL + ALT + right",
+    hl.dsp.focus({ direction = "right" })
+)
+
+hl.bind("CTRL + ALT + up",
     hl.dsp.focus({ direction = "up" })
 )
 
--- Focus window below
-hl.bind(mainMod .. " + down",
+hl.bind("CTRL + ALT + down",
     hl.dsp.focus({ direction = "down" })
 )
 

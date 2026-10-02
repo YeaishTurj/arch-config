@@ -5,3 +5,6 @@ map Z adjust_window best-fit
 map z adjust_window width
 
 set selection-clipboard clipboard
+
+# Toggle color inversion
+map c recolor

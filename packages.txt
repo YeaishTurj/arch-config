@@ -1,4 +1,5 @@
 # Base System
+base
 base-devel
 linux
 linux-firmware
@@ -8,24 +9,32 @@ efibootmgr
 mkinitcpio
 sudo
 reflector
+zram-generator
 
 # Networking
 networkmanager
 wpa_supplicant
 dnsmasq
-openssh
+nss-mdns
+bind
 
 # Development
 git
 docker
 docker-compose
+docker-buildx
 zed
+github-cli
+age
+sops
 
 # Filesystem Support
 dosfstools
 exfatprogs
 ntfs-3g
+ntfsprogs
 gvfs
+gvfs-mtp
 
 # Hyprland
 hyprland
@@ -34,41 +43,62 @@ hypridle
 hyprlock
 hyprpolkitagent
 hyprsunset
+uwsm
+sddm
 
 # Wayland Utilities
 waybar
 fuzzel
 swaync
+mako
 xdg-desktop-portal-hyprland
+xdg-utils
 grim
 slurp
 wl-clipboard
 cliphist
+numlockx
+nwg-look
+quickshell
 
 # Audio
 pipewire
 pipewire-alsa
 pipewire-pulse
 pipewire-jack
+gst-plugin-pipewire
 wireplumber
 helvum
 pamixer
 playerctl
+libpulse
 
 # Bluetooth
 bluez
 bluez-utils
+bluez-obex
 blueman
 
 # Display & Graphics
-mesa
 vulkan-intel
+intel-media-driver
+libva-intel-driver
 brightnessctl
+power-profiles-daemon
+
+# System Tools
+polkit-gnome
+polkit-kde-agent
+gnome-keyring
+network-manager-applet
+pacman-contrib
+smartmontools
+evtest
+wev
 
 # Terminal & Shell
 kitty
 fastfetch
-btop
 htop
 tree
 less
@@ -82,10 +112,12 @@ qutebrowser
 
 # File Manager
 pcmanfm
+featherpad
 
 # Image & Graphics
 loupe
 gimp
+imagemagick
 
 # Documents & Office
 zathura
@@ -97,41 +129,62 @@ mpv
 ffmpeg
 yt-dlp
 obs-studio
+scrcpy
 
 # Downloads & Torrent
 qbittorrent
 
 # Communication
 telegram-desktop
+discord
 
 # Fonts
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 ttf-jetbrains-mono-nerd
+ttf-dejavu
+ttf-liberation
 
 # Themes & Appearance
+adw-gtk-theme
 papirus-icon-theme
 qt5ct
+qt5-wayland
 qt6ct
+qt6-wayland
 kvantum
 
+# Virtualization
+virt-manager
+qemu-desktop
+libvirt
+edk2-ovmf
+
 # Archive Tools
+7zip
 zip
 unzip
-p7zip
 
 # CLI Utilities
-curl
 wget
 rsync
-ripgrep
 fd
 fzf
 jq
 usbutils
 dialog
-libnotify
+rclone
 
-# Disk Management
-gparted
+# LaTeX
+texlive-meta
+texlive-doc
+biber
+
+# Gaming & Other
+gamemode
+wine
+winetricks
+proton-vpn-cli
+postgresql
+jre17-openjdk

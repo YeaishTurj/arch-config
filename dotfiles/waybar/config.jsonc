@@ -62,14 +62,14 @@
     "on-click": "pwvucontrol",
   },
 
-  "custom/brightness": {
-    "exec": "brightnessctl -m | cut -d',' -f4",
-    "interval": 5,
-    "format": "󰃠 {}",
-    "on-scroll-up": "brightnessctl set +5%",
-    "on-scroll-down": "brightnessctl set 5%-",
-    "tooltip": false,
-  },
+"custom/brightness": {
+  "exec": "brightnessctl -e4 -m | cut -d',' -f4",
+  "interval": 5,
+  "format": "󰃠 {}",
+  "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+  "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+  "tooltip": false,
+},
 
   "battery": {
     "bat": "BAT0",
