@@ -1,0 +1,69 @@
+# ==========================================
+# yt-dlp CONFIG
+# ==========================================
+
+# ------------------------------------------
+# VIDEO QUALITY
+# ------------------------------------------
+
+# Maximum 720p.
+# If 720p unavailable, automatically use lower quality.
+-f "bv*[height<=720]+ba/b[height<=720]"
+
+# Merge video + audio into MP4
+--merge-output-format mp4
+
+
+# ------------------------------------------
+# OUTPUT LOCATION
+# ------------------------------------------
+
+# Playlist:
+#   ./Playlist Name/
+#       001. Video Title.mp4
+#       002. Video Title.mp4
+#
+# Single video:
+#   ./Video Title.mp4
+
+-o "%(playlist_title&{}|.)s/%(playlist_index)03d. %(title)s.%(ext)s"
+
+# Windows-compatible filenames
+--windows-filenames
+
+# Limit filename length
+--trim-filenames 180
+
+
+# ------------------------------------------
+# METADATA
+# ------------------------------------------
+
+# Embed video metadata
+--embed-metadata
+
+# Embed thumbnail
+--embed-thumbnail
+
+# Embed chapter information
+--embed-chapters
+
+
+# ------------------------------------------
+# DOWNLOAD BEHAVIOR
+# ------------------------------------------
+
+# Continue interrupted downloads
+--continue
+
+# Don't overwrite existing files
+--no-overwrites
+
+# Retry failed downloads
+--retries 10
+
+# Retry failed video/audio fragments
+--fragment-retries 10
+
+# Check selected formats before downloading
+--check-formats

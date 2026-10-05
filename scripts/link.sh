@@ -105,15 +105,24 @@ link_item() {
 # -----------------------------
 # ~/.config
 # -----------------------------
-link_item "$ROOT_DIR/dotfiles/hypr"      "$HOME/.config/hypr"
-link_item "$ROOT_DIR/dotfiles/kitty"     "$HOME/.config/kitty"
-link_item "$ROOT_DIR/dotfiles/waybar"    "$HOME/.config/waybar"
-link_item "$ROOT_DIR/dotfiles/fuzzel"    "$HOME/.config/fuzzel"
-link_item "$ROOT_DIR/dotfiles/mpv"       "$HOME/.config/mpv"
-link_item "$ROOT_DIR/dotfiles/swaync"    "$HOME/.config/swaync"
-link_item "$ROOT_DIR/dotfiles/wlogout"   "$HOME/.config/wlogout"
-link_item "$ROOT_DIR/dotfiles/zathura"   "$HOME/.config/zathura"
-link_item "$ROOT_DIR/dotfiles/fastfetch" "$HOME/.config/fastfetch"
+link_item "$ROOT_DIR/dotfiles/hypr"          "$HOME/.config/hypr"
+link_item "$ROOT_DIR/dotfiles/kitty"         "$HOME/.config/kitty"
+link_item "$ROOT_DIR/dotfiles/waybar"        "$HOME/.config/waybar"
+link_item "$ROOT_DIR/dotfiles/fuzzel"        "$HOME/.config/fuzzel"
+link_item "$ROOT_DIR/dotfiles/mpv"           "$HOME/.config/mpv"
+link_item "$ROOT_DIR/dotfiles/swaync"        "$HOME/.config/swaync"
+link_item "$ROOT_DIR/dotfiles/wlogout"       "$HOME/.config/wlogout"
+link_item "$ROOT_DIR/dotfiles/zathura"       "$HOME/.config/zathura"
+link_item "$ROOT_DIR/dotfiles/fastfetch"     "$HOME/.config/fastfetch"
+link_item "$ROOT_DIR/dotfiles/alarm-manager" "$HOME/.config/alarm-manager"
+link_item "$ROOT_DIR/dotfiles/pcmanfm"       "$HOME/.config/pcmanfm"
+link_item "$ROOT_DIR/dotfiles/yt-dlp"        "$HOME/.config/yt-dlp"
+
+# -----------------------------
+# ~/.config/environment.d
+# -----------------------------
+mkdir -p "$HOME/.config/environment.d"
+link_item "$ROOT_DIR/dotfiles/ibus/ibus.conf" "$HOME/.config/environment.d/ibus.conf"
 
 # -----------------------------
 # ~/.local/bin
