@@ -243,38 +243,63 @@ progressbar {
 
 /* ---------- MPRIS Media Player ---------- */
 
+:root {
+  --mpris-album-art-overlay: rgba(26, 27, 38, 0.75);
+  --mpris-button-hover: rgba(122, 162, 247, 0.25);
+  --mpris-album-art-icon-size: 80px;
+}
+
 .widget-mpris {
-  background: var(--bg-alt);
-  padding: 10px 14px;
+  padding: 0;
   margin: 6px 0;
+}
+
+.widget-mpris .widget-mpris-player {
+  margin: 4px 0;
   border-radius: var(--radius);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
 }
 
-.widget-mpris-player {
-  padding: 4px 0;
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 12px;
+  background-color: var(--mpris-album-art-overlay);
+  border-radius: var(--radius);
 }
 
-.widget-mpris-title {
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  border-radius: 6px;
+  -gtk-icon-size: var(--mpris-album-art-icon-size);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
   font-weight: 700;
   font-size: 14px;
   color: var(--fg);
 }
 
-.widget-mpris-subtitle {
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
   font-size: 12px;
   color: var(--fg-dim);
 }
 
-.widget-mpris button {
+.widget-mpris .widget-mpris-player .mpris-overlay button {
   background: transparent;
   color: var(--fg);
   border: none;
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 6px 10px;
+  font-size: 14px;
 }
 
-.widget-mpris button:hover {
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover {
   background: var(--bg-hover);
   color: var(--accent);
+}
+
+.widget-mpris > box > button {
+  background: transparent;
+  color: var(--fg);
+  border: none;
+  padding: 4px;
 }
