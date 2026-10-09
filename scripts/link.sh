@@ -133,6 +133,18 @@ link_item "$ROOT_DIR/local/bin/hypridle-suspend"  "$HOME/.local/bin/hypridle-sus
 link_item "$ROOT_DIR/local/bin/alarm-manager"    "$HOME/.local/bin/alarm-manager"
 link_item "$ROOT_DIR/local/bin/alarm-runner"     "$HOME/.local/bin/alarm-runner"
 link_item "$ROOT_DIR/local/bin/hibernate.sh"     "$HOME/.local/bin/hibernate.sh"
+link_item "$ROOT_DIR/local/bin/waybar"           "$HOME/.local/bin/waybar"
+
+# -----------------------------
+# ~/.local/lib (IPC bridge)
+# -----------------------------
+if [ -f "$ROOT_DIR/local/lib/waybar-hyprland-ipc.c" ]; then
+    echo "==> Building Waybar Hyprland IPC bridge..."
+    gcc -shared -fPIC -O2 "$ROOT_DIR/local/lib/waybar-hyprland-ipc.c" \
+        -o "$ROOT_DIR/local/lib/libwaybar-hyprland-ipc.so" -ldl 2>/dev/null || true
+    mkdir -p "$HOME/.local/lib"
+    link_item "$ROOT_DIR/local/lib/libwaybar-hyprland-ipc.so" "$HOME/.local/lib/libwaybar-hyprland-ipc.so"
+fi
 
 chmod +x "$ROOT_DIR"/local/bin/* 2>/dev/null || true
 

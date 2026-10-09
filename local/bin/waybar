@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Resolve directory of this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Check local/lib relative to this script or in ~/.local/lib
+if [ -f "$SCRIPT_DIR/../lib/libwaybar-hyprland-ipc.so" ]; then
+    LIB_PATH="$(cd "$SCRIPT_DIR/../lib" && pwd)/libwaybar-hyprland-ipc.so"
+elif [ -f "$HOME/.local/lib/libwaybar-hyprland-ipc.so" ]; then
+    LIB_PATH="$HOME/.local/lib/libwaybar-hyprland-ipc.so"
+fi
+
+if [ -n "$LIB_PATH" ] && [ -f "$LIB_PATH" ]; then
+    export LD_PRELOAD="$LIB_PATH${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
+exec /usr/bin/waybar "$@"
