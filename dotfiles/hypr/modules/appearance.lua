@@ -18,7 +18,7 @@ hl.config({
                 angle = 45,
                 gradient = true,
             },
-            inactive_border = "rgba(414868ff)",
+            inactive_border = "rgba(24283bee)",
         },
 
         resize_on_border = true,
@@ -34,8 +34,8 @@ hl.config({
         active_opacity = 1.0,
         inactive_opacity = 1.0,
 
-        dim_inactive = true,
-        dim_strength = 0.08,
+        dim_inactive = false,
+        dim_strength = 0.0,
         screen_shader = "",
 
         shadow = {
