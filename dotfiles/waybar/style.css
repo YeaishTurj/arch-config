@@ -84,8 +84,7 @@ tooltip label {
 #clock,
 #tray,
 #cpu,
-#memory,
-#custom-power {
+#memory {
   padding: 0 9px;
   margin: 4px 2px;
   color: @fg;
@@ -102,8 +101,7 @@ tooltip label {
 #clock:hover,
 #tray:hover,
 #cpu:hover,
-#memory:hover,
-#custom-power:hover {
+#memory:hover {
   background: @hover;
 }
 
@@ -169,14 +167,19 @@ tooltip label {
 
 #custom-power {
   color: @red;
+  background: @surface;
   font-size: 15px;
   font-weight: 700;
-  padding: 0 10px;
+  padding: 0 12px;
+  margin: 4px 8px 4px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(247, 118, 142, 0.25);
 }
 
 #custom-power:hover {
   background: @red;
   color: @bg;
+  border-color: @red;
 }
 
 #workspaces {
