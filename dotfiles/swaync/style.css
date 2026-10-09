@@ -209,3 +209,34 @@ progressbar {
   background: var(--bg-hover);
   color: var(--accent);
 }
+
+/* ---------- Volume & Backlight Sliders ---------- */
+
+.widget-volume,
+.widget-backlight {
+  background: var(--bg-alt);
+  padding: 8px 12px;
+  margin: 4px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.widget-volume label,
+.widget-backlight label {
+  color: var(--accent);
+  padding-right: 8px;
+  font-size: 16px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  background: var(--bg-hover);
+  border-radius: 99px;
+  min-height: 8px;
+}
+
+.widget-volume scale highlight,
+.widget-backlight scale highlight {
+  background: var(--accent);
+  border-radius: 99px;
+}

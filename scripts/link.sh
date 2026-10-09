@@ -127,10 +127,12 @@ link_item "$ROOT_DIR/dotfiles/ibus/ibus.conf" "$HOME/.config/environment.d/ibus.
 # -----------------------------
 # ~/.local/bin
 # -----------------------------
-link_item "$ROOT_DIR/local/bin/alarm-manager"    "$HOME/.local/bin/alarm-manager"
-link_item "$ROOT_DIR/local/bin/alarm-runner"     "$HOME/.local/bin/alarm-runner"
-link_item "$ROOT_DIR/local/bin/hibernate.sh"     "$HOME/.local/bin/hibernate.sh"
-link_item "$ROOT_DIR/local/bin/waybar"           "$HOME/.local/bin/waybar"
+link_item "$ROOT_DIR/local/bin/alarm-manager"          "$HOME/.local/bin/alarm-manager"
+link_item "$ROOT_DIR/local/bin/alarm-runner"           "$HOME/.local/bin/alarm-runner"
+link_item "$ROOT_DIR/local/bin/hibernate.sh"           "$HOME/.local/bin/hibernate.sh"
+link_item "$ROOT_DIR/local/bin/waybar"                 "$HOME/.local/bin/waybar"
+link_item "$ROOT_DIR/local/bin/volume-control.sh"      "$HOME/.local/bin/volume-control.sh"
+link_item "$ROOT_DIR/local/bin/brightness-control.sh"  "$HOME/.local/bin/brightness-control.sh"
 
 # -----------------------------
 # ~/.local/lib (IPC bridge)

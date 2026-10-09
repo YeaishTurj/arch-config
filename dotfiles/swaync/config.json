@@ -50,7 +50,7 @@
 
   "script-fail-notify": false,
 
-  "widgets": ["title", "dnd", "notifications"],
+  "widgets": ["title", "dnd", "volume", "backlight", "notifications"],
 
   "widget-config": {
     "title": {
@@ -61,6 +61,16 @@
 
     "dnd": {
       "text": "Do Not Disturb"
+    },
+
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true
+    },
+
+    "backlight": {
+      "label": "󰃠",
+      "device": "intel_backlight"
     },
 
     "notifications": {
