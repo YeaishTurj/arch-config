@@ -76,6 +76,7 @@ tooltip label {
 }
 
 #custom-clipboard,
+#custom-keyboard,
 #custom-notification,
 #pulseaudio,
 #backlight,
@@ -93,6 +94,7 @@ tooltip label {
 }
 
 #custom-clipboard:hover,
+#custom-keyboard:hover,
 #custom-notification:hover,
 #pulseaudio:hover,
 #backlight:hover,
@@ -107,6 +109,11 @@ tooltip label {
 
 #custom-clipboard {
   color: @blue;
+  font-size: 14px;
+}
+
+#custom-keyboard {
+  color: @yellow;
   font-size: 14px;
 }
 

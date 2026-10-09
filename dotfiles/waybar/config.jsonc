@@ -17,6 +17,7 @@
 
   "modules-right": [
     "custom/clipboard",
+    "custom/keyboard",
     "custom/notification",
     "tray",
     "cpu",
@@ -82,6 +83,13 @@
     "tooltip-format": "Clipboard History\nLeft-click: Open\nRight-click: Clear",
     "on-click": "clipboard-menu.sh",
     "on-click-right": "clipboard-menu.sh wipe"
+  },
+
+  "custom/keyboard": {
+    "format": "󰌌",
+    "tooltip": true,
+    "tooltip-format": "Virtual Keyboard\nClick to toggle on-screen keyboard",
+    "on-click": "toggle-osk.sh"
   },
 
   "custom/notification": {
