@@ -49,6 +49,15 @@ hl.animation({
     bezier = "easeOutQuint",
 })
 
+-- Animated gradient border angle
+hl.animation({
+    leaf = "borderangle",
+    enabled = true,
+    speed = 30,
+    bezier = "linear",
+    loop = true,
+})
+
 -- Windows (move/resize/focus) - snappy spring
 hl.animation({
     leaf = "windows",
