@@ -176,11 +176,28 @@
   },
 
   "clock": {
+    "interval": 1,
     "format": "󰃰 {:%a %d %b  %I:%M %p}",
-    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
-    "interval": 60,
-    "on-click": "gsimplecal",
-    "on-click-right": "gsimplecal"
+    "format-alt": "󰃰 {:%A, %B %d, %Y  %I:%M:%S %p}",
+    "tooltip-format": "<tt><span size='10pt'>{calendar}</span></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#bb9af7'><b>{}</b></span>",
+        "days": "<span color='#c0caf5'><b>{}</b></span>",
+        "weeks": "<span color='#7aa2f7'><b>W{}</b></span>",
+        "weekdays": "<span color='#e0af68'><b>{}</b></span>",
+        "today": "<span color='#f7768e'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
 
   "custom/power": {

@@ -37,10 +37,12 @@ tooltip {
   color: @fg;
   border: 1px solid @blue;
   border-radius: 8px;
+  padding: 6px 10px;
 }
 
 tooltip label {
   padding: 4px 6px;
+  font-family: "JetBrainsMono Nerd Font", monospace;
 }
 
 #window {
