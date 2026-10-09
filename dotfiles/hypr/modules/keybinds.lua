@@ -97,6 +97,27 @@ hl.bind("CTRL + ALT + down",
 )
 
 --------------------------------------------------
+-- WINDOW SWAP
+--------------------------------------------------
+
+-- Super + Alt + Arrow (Swap adjacent tiled windows)
+hl.bind(mainMod .. " + ALT + left",
+    hl.dsp.window.swap({ direction = "left" })
+)
+
+hl.bind(mainMod .. " + ALT + right",
+    hl.dsp.window.swap({ direction = "right" })
+)
+
+hl.bind(mainMod .. " + ALT + up",
+    hl.dsp.window.swap({ direction = "up" })
+)
+
+hl.bind(mainMod .. " + ALT + down",
+    hl.dsp.window.swap({ direction = "down" })
+)
+
+--------------------------------------------------
 -- WORKSPACES
 --------------------------------------------------
 
