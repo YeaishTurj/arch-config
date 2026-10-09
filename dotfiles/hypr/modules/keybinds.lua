@@ -65,6 +65,16 @@ hl.bind(mainMod .. " + right",
     hl.dsp.focus({ workspace = "+1" })
 )
 
+-- Move active window to previous workspace
+hl.bind(mainMod .. " + SHIFT + left",
+    hl.dsp.window.move({ workspace = "-1" })
+)
+
+-- Move active window to next workspace
+hl.bind(mainMod .. " + SHIFT + right",
+    hl.dsp.window.move({ workspace = "+1" })
+)
+
 --------------------------------------------------
 -- WINDOW FOCUS
 --------------------------------------------------
