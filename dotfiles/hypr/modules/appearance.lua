@@ -34,7 +34,8 @@ hl.config({
         active_opacity = 1.0,
         inactive_opacity = 1.0,
 
-        dim_inactive = false,
+        dim_inactive = true,
+        dim_strength = 0.08,
         screen_shader = "",
 
         shadow = {

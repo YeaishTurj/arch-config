@@ -104,8 +104,24 @@ tooltip label {
   color: @blue;
 }
 
+#cpu.warning {
+  color: @yellow;
+}
+
+#cpu.critical {
+  color: @red;
+}
+
 #memory {
   color: @yellow;
+}
+
+#memory.warning {
+  color: @yellow;
+}
+
+#memory.critical {
+  color: @red;
 }
 
 #custom-notification {
