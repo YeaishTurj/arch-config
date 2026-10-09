@@ -21,7 +21,7 @@
   min-height: 0;
   border: none;
   border-radius: 0;
-  /* Kill all transitions globally — snappy state changes. */
+  /* Snappy state changes without layout shift */
   transition: none;
   box-shadow: none;
 }
@@ -48,9 +48,18 @@ tooltip label {
   color: @muted;
 }
 
+#submap {
+  padding: 0 10px;
+  margin: 4px 2px;
+  background: @yellow;
+  color: @bg;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
 #custom-notification,
 #pulseaudio,
-#custom-brightness,
+#backlight,
 #battery,
 #clock,
 #tray,
@@ -64,7 +73,7 @@ tooltip label {
 
 #custom-notification:hover,
 #pulseaudio:hover,
-#custom-brightness:hover,
+#backlight:hover,
 #battery:hover,
 #clock:hover,
 #tray:hover,
@@ -77,12 +86,24 @@ tooltip label {
   font-size: 15px;
 }
 
+#custom-notification.dnd,
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+  color: @dim;
+}
+
+#pulseaudio.muted {
+  color: @dim;
+}
+
 #battery.warning {
   color: @yellow;
 }
+
 #battery.critical {
   color: @red;
 }
+
 #battery.charging,
 #battery.plugged {
   color: @green;
@@ -129,6 +150,15 @@ tooltip label {
 #workspaces button:hover {
   background: @hover;
   color: @fg;
+}
+
+#workspaces button.empty {
+  color: @dim;
+}
+
+#workspaces button.visible {
+  color: @fg;
+  background: @surface;
 }
 
 #workspaces button.active {

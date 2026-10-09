@@ -5,14 +5,19 @@
   "spacing": 0,
   "reload_style_on_change": true,
 
-  "modules-left": ["hyprland/workspaces"],
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/submap"
+  ],
 
-  "modules-center": ["hyprland/window"],
+  "modules-center": [
+    "hyprland/window"
+  ],
 
   "modules-right": [
     "custom/notification",
     "tray",
-    "custom/brightness",
+    "backlight",
     "pulseaudio",
     "battery",
     "clock",
@@ -21,32 +26,71 @@
 
   "hyprland/workspaces": {
     "format": "{name}",
-    "sort-by-number": true,
+    "sort-by": "number",
     "disable-scroll": true,
     "all-outputs": false,
-    "on-click": "activate",
-    "smooth-scrolling-threshold": 0,
+    "active-only": false
+  },
+
+  "hyprland/submap": {
+    "format": "󰌌 {}",
+    "tooltip": false
   },
 
   "hyprland/window": {
-    "max-length": 60,
+    "format": "{}",
+    "separate-outputs": true,
+    "max-length": 50,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "󰈹 $1",
+      "(.*) - Google Chrome": " $1",
+      "(.*) - Visual Studio Code": "󰨞 $1",
+      "(.*) - kitty": " $1",
+      "^$": "Hyprland"
+    }
+  },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰪓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰪑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰪑"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
   },
 
   "tray": {
     "icon-size": 16,
     "spacing": 6,
-    "show-passive-items": true,
+    "show-passive-items": true
   },
 
-  "custom/notification": {
-    "format": "󰂜",
-    "tooltip": false,
-    "on-click": "swaync-client -t",
-    "on-click-right": "swaync-client -d",
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "scroll-step": 5,
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+    "smooth-scrolling-threshold": 1,
+    "tooltip": false
   },
 
   "pulseaudio": {
     "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}%",
     "format-muted": "󰝟 muted",
     "format-icons": {
       "headphone": "󰋋",
@@ -55,35 +99,31 @@
       "phone": "󰄜",
       "portable": "󰦧",
       "car": "󰄜",
-      "default": ["󰕿", "󰖀", "󰕾"],
+      "default": ["󰕿", "󰖀", "󰕾"]
     },
     "scroll-step": 5,
-    "tooltip": false,
     "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip": true,
+    "tooltip-format": "{desc} ({volume}%)"
   },
-
-"custom/brightness": {
-  "exec": "brightnessctl -e4 -m | cut -d',' -f4",
-  "interval": 5,
-  "format": "󰃠 {}",
-  "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
-  "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
-  "tooltip": false,
-},
 
   "battery": {
     "bat": "BAT0",
     "adapter": "ADP0",
     "states": {
       "warning": 30,
-      "critical": 15,
+      "critical": 15
     },
-    "format": "{capacity}% {icon}",
-    "format-charging": " {capacity}%",
-    "format-full": " 100%",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽"],
-    "tooltip": false,
-    "interval": 30,
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-full": "󰁹 {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip": true,
+    "tooltip-format": "{time} remaining ({power}W)",
+    "tooltip-format-charging": "{time} until full ({power}W)",
+    "interval": 30
   },
 
   "clock": {
@@ -91,13 +131,13 @@
     "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
     "interval": 60,
     "on-click": "gsimplecal",
-    "on-click-right": "gsimplecal",
+    "on-click-right": "gsimplecal"
   },
 
   "custom/power": {
     "format": "󰐥",
     "tooltip": false,
     "on-click": "wlogout --buttons-per-row 3 --column-spacing 24 --row-spacing 24",
-    "on-click-right": "loginctl lock-session",
-  },
+    "on-click-right": "loginctl lock-session"
+  }
 }
