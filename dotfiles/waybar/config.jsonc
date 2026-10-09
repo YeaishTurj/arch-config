@@ -16,6 +16,7 @@
   ],
 
   "modules-right": [
+    "custom/clipboard",
     "custom/notification",
     "tray",
     "cpu",
@@ -73,6 +74,14 @@
       "stopped": "󰓛"
     },
     "tooltip-format": "{player} ({status}): {title} - {artist}"
+  },
+
+  "custom/clipboard": {
+    "format": "󰅌",
+    "tooltip": true,
+    "tooltip-format": "Clipboard History\nLeft-click: Open\nRight-click: Clear",
+    "on-click": "clipboard-menu.sh",
+    "on-click-right": "clipboard-menu.sh wipe"
   },
 
   "custom/notification": {

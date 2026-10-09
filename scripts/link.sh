@@ -133,6 +133,7 @@ link_item "$ROOT_DIR/local/bin/hibernate.sh"           "$HOME/.local/bin/hiberna
 link_item "$ROOT_DIR/local/bin/waybar"                 "$HOME/.local/bin/waybar"
 link_item "$ROOT_DIR/local/bin/volume-control.sh"      "$HOME/.local/bin/volume-control.sh"
 link_item "$ROOT_DIR/local/bin/brightness-control.sh"  "$HOME/.local/bin/brightness-control.sh"
+link_item "$ROOT_DIR/local/bin/clipboard-menu.sh"       "$HOME/.local/bin/clipboard-menu.sh"
 
 # -----------------------------
 # ~/.local/lib (IPC bridge)

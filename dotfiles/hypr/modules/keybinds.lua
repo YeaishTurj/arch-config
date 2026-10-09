@@ -174,9 +174,7 @@ hl.bind(
 
 hl.bind(
     mainMod .. " + V",
-    hl.dsp.exec_cmd(
-        "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
-    )
+    hl.dsp.exec_cmd("clipboard-menu.sh")
 )
 
 --------------------------------------------------

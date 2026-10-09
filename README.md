@@ -68,6 +68,7 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   │   ├── alarm-manager
 │   │   ├── alarm-runner
 │   │   ├── brightness-control.sh
+│   │   ├── clipboard-menu.sh
 │   │   ├── hibernate.sh
 │   │   ├── volume-control.sh
 │   │   └── waybar
@@ -174,6 +175,7 @@ setup.sh
 - `alarm-manager`
 - `alarm-runner`
 - `brightness-control.sh` (OSD brightness feedback)
+- `clipboard-menu.sh` (Fuzzel clipboard manager with clear history)
 - `hibernate.sh`
 - `volume-control.sh` (OSD volume feedback)
 - `waybar` (Hyprland Lua IPC bridge wrapper)

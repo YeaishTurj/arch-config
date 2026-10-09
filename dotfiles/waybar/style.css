@@ -73,6 +73,7 @@ tooltip label {
   color: @dim;
 }
 
+#custom-clipboard,
 #custom-notification,
 #pulseaudio,
 #backlight,
@@ -89,6 +90,7 @@ tooltip label {
   border-radius: 7px;
 }
 
+#custom-clipboard:hover,
 #custom-notification:hover,
 #pulseaudio:hover,
 #backlight:hover,
@@ -99,6 +101,11 @@ tooltip label {
 #memory:hover,
 #custom-power:hover {
   background: @hover;
+}
+
+#custom-clipboard {
+  color: @blue;
+  font-size: 14px;
 }
 
 #cpu {
