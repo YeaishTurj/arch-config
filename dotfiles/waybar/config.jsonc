@@ -122,8 +122,8 @@
     "format": "{icon} {percent}%",
     "format-icons": ["󰃞", "󰃟", "󰃠"],
     "scroll-step": 5,
-    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
-    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+    "on-scroll-up": "brightness-control.sh up",
+    "on-scroll-down": "brightness-control.sh down",
     "smooth-scrolling-threshold": 1,
     "tooltip": false
   },
