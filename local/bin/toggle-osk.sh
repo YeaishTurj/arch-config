@@ -17,7 +17,7 @@ else
   # Pressed special: #bb9af7 (purple)
   wvkbd \
     -l full \
-    -H 280 \
+    -H 320 \
     -R 8 \
     --bg 1a1b26 \
     --fg 24283b \
