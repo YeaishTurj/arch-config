@@ -130,9 +130,10 @@
     "on-scroll-up": "brightness-control.sh up",
     "on-scroll-down": "brightness-control.sh down",
     "smooth-scrolling-threshold": 1,
+    "on-click": "toggle-nightlight.sh toggle",
     "on-click-right": "toggle-nightlight.sh toggle",
     "tooltip": true,
-    "tooltip-format": "Brightness: {percent}%\nScroll: Adjust +-5%\nRight-click: Toggle Night Light"
+    "tooltip-format": "Brightness: {percent}%\nClick: Toggle Night Light\nScroll: Adjust +-5%"
   },
 
   "pulseaudio": {
