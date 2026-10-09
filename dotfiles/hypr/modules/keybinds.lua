@@ -221,6 +221,12 @@ hl.bind(
     { locked = true, repeating = true }
 )
 
+-- Night Light toggle (hyprsunset)
+hl.bind(
+    mainMod .. " + ALT + N",
+    hl.dsp.exec_cmd("toggle-nightlight.sh toggle")
+)
+
 --------------------------------------------------
 -- MEDIA KEYS
 --------------------------------------------------

@@ -11,11 +11,11 @@ for i = 1, 5 do
     })
 end
 
--- External display: workspaces 6–9
+-- External display: workspaces 6–9 (mapped to HDMI-A-1 with fallback to eDP-1)
 for i = 6, 9 do
     hl.workspace_rule({
         workspace = tostring(i),
-        monitor = "HDMI-A-1",
-        persistent = true,
+        monitor = "desc:HDMI-A-1",
+        default = false,
     })
 end
