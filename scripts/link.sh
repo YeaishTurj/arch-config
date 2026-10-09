@@ -134,6 +134,10 @@ link_item "$ROOT_DIR/local/bin/waybar"                 "$HOME/.local/bin/waybar"
 link_item "$ROOT_DIR/local/bin/volume-control.sh"      "$HOME/.local/bin/volume-control.sh"
 link_item "$ROOT_DIR/local/bin/brightness-control.sh"  "$HOME/.local/bin/brightness-control.sh"
 link_item "$ROOT_DIR/local/bin/clipboard-menu.sh"       "$HOME/.local/bin/clipboard-menu.sh"
+link_item "$ROOT_DIR/local/bin/audio-switcher.sh"       "$HOME/.local/bin/audio-switcher.sh"
+link_item "$ROOT_DIR/local/bin/screenshot.sh"           "$HOME/.local/bin/screenshot.sh"
+link_item "$ROOT_DIR/local/bin/toggle-nightlight.sh"    "$HOME/.local/bin/toggle-nightlight.sh"
+link_item "$ROOT_DIR/local/bin/toggle-osk.sh"           "$HOME/.local/bin/toggle-osk.sh"
 
 # -----------------------------
 # ~/.local/lib (IPC bridge)
