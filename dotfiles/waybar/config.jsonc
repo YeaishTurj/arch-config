@@ -160,9 +160,10 @@
     },
     "scroll-step": 5,
     "on-click": "pwvucontrol",
+    "on-click-middle": "audio-switcher.sh",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip": true,
-    "tooltip-format": "{desc} ({volume}%)"
+    "tooltip-format": "{desc} ({volume}%)\nLeft: Volume mixer\nMiddle: Switch output device\nRight: Toggle mute"
   },
 
   "battery": {

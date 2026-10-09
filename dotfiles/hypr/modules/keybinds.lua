@@ -256,17 +256,11 @@ hl.bind(
 -- Selected region
 hl.bind(
     "Print",
-    hl.dsp.exec_cmd(
-        "mkdir -p ~/Pictures/Screenshots && " ..
-        "grim -g \"$(slurp)\" - | tee ~/Pictures/Screenshots/$(date +'%F_%H-%M-%S').png | wl-copy"
-    )
+    hl.dsp.exec_cmd("screenshot.sh region")
 )
 
 -- Entire screen
 hl.bind(
     "SHIFT + Print",
-    hl.dsp.exec_cmd(
-        "mkdir -p ~/Pictures/Screenshots && " ..
-        "grim - | tee ~/Pictures/Screenshots/$(date +'%F_%H-%M-%S').png | wl-copy"
-    )
+    hl.dsp.exec_cmd("screenshot.sh screen")
 )
