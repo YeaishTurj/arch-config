@@ -26,7 +26,6 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   ├── fuzzel
 │   │   └── fuzzel.ini
 │   ├── hypr
-│   │   ├── hypridle.conf
 │   │   ├── hyprland.lua
 │   │   ├── hyprlock.conf
 │   │   ├── hyprpaper.conf
@@ -68,9 +67,8 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   ├── bin
 │   │   ├── alarm-manager
 │   │   ├── alarm-runner
-│   │   ├── hypridle-dpms
-│   │   ├── hypridle-lock
-│   │   └── hypridle-suspend
+│   │   ├── hibernate.sh
+│   │   └── waybar
 │   └── share
 │       ├── power-menu
 │       │   ├── confirm.sh
@@ -171,9 +169,10 @@ setup.sh
 
 #### `~/.local/bin`
 
-- `hypridle-dpms`
-- `hypridle-lock`
-- `hypridle-suspend`
+- `alarm-manager`
+- `alarm-runner`
+- `hibernate.sh`
+- `waybar` (Hyprland Lua IPC bridge wrapper)
 
 #### `~/.local/share`
 
