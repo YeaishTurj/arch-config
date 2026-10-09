@@ -57,12 +57,30 @@ tooltip label {
   font-weight: 700;
 }
 
+#mpris {
+  padding: 0 9px;
+  margin: 4px 2px;
+  color: @green;
+  background: transparent;
+  border-radius: 7px;
+}
+
+#mpris:hover {
+  background: @hover;
+}
+
+#mpris.paused {
+  color: @dim;
+}
+
 #custom-notification,
 #pulseaudio,
 #backlight,
 #battery,
 #clock,
 #tray,
+#cpu,
+#memory,
 #custom-power {
   padding: 0 9px;
   margin: 4px 2px;
@@ -77,8 +95,18 @@ tooltip label {
 #battery:hover,
 #clock:hover,
 #tray:hover,
+#cpu:hover,
+#memory:hover,
 #custom-power:hover {
   background: @hover;
+}
+
+#cpu {
+  color: @blue;
+}
+
+#memory {
+  color: @yellow;
 }
 
 #custom-notification {
