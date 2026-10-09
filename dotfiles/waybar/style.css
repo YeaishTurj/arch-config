@@ -59,21 +59,6 @@ tooltip label {
   font-weight: 700;
 }
 
-#mpris {
-  padding: 0 9px;
-  margin: 4px 2px;
-  color: @green;
-  background: transparent;
-  border-radius: 7px;
-}
-
-#mpris:hover {
-  background: @hover;
-}
-
-#mpris.paused {
-  color: @dim;
-}
 
 #custom-clipboard,
 #custom-keyboard,

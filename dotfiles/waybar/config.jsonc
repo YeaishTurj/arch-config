@@ -11,8 +11,7 @@
   ],
 
   "modules-center": [
-    "hyprland/window",
-    "mpris"
+    "hyprland/window"
   ],
 
   "modules-right": [
@@ -57,25 +56,6 @@
     }
   },
 
-  "mpris": {
-    "format": "{player_icon} {dynamic}",
-    "format-paused": "{status_icon} <i>{dynamic}</i>",
-    "max-length": 30,
-    "player-icons": {
-      "default": "󰐊",
-      "mpv": "󰐊",
-      "spotify": "",
-      "brave": "",
-      "firefox": "󰈹",
-      "chrome": ""
-    },
-    "status-icons": {
-      "playing": "󰐊",
-      "paused": "󰏤",
-      "stopped": "󰓛"
-    },
-    "tooltip-format": "{player} ({status}): {title} - {artist}"
-  },
 
   "custom/clipboard": {
     "format": "󰅌",
