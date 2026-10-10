@@ -1,0 +1,9 @@
+# Configuration for earlyoom (Early OOM Daemon)
+# /etc/default/earlyoom
+
+# Trigger earlyoom when:
+# - Available RAM falls below 5% AND
+# - Available Swap falls below 10%
+# Prefer killing heavy runaway processes (Firefox/Chrome web tabs, electron apps)
+# Send desktop notifications via systembus-notify if available.
+EARLYOOM_ARGS="-m 5 -s 10 -r 60 --avoid '^(Hyprland|waybar|kitty|sshd|systemd)$' --prefer '^(brave|chrome|chromium|firefox|electron|slack|discord)$'"

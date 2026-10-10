@@ -4,10 +4,28 @@ set -e
 
 echo "==> Enabling system services..."
 
+SCRIPT_DIR="${SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+
 # System services
 sudo systemctl enable NetworkManager.service
 sudo systemctl enable bluetooth.service
 sudo systemctl enable sddm.service
+sudo systemctl enable earlyoom.service 2>/dev/null || true
+
+# Deploy sysctl optimizations for zram
+if [ -d "$SCRIPT_DIR/../dotfiles/sysctl" ]; then
+    echo "==> Deploying sysctl zram optimizations..."
+    sudo mkdir -p /etc/sysctl.d
+    sudo cp -r "$SCRIPT_DIR/../dotfiles/sysctl/"* /etc/sysctl.d/
+    sudo sysctl --system >/dev/null 2>&1 || true
+fi
+
+# Deploy earlyoom configuration
+if [ -f "$SCRIPT_DIR/../dotfiles/earlyoom/earlyoom" ]; then
+    echo "==> Deploying earlyoom configuration..."
+    sudo mkdir -p /etc/default
+    sudo cp "$SCRIPT_DIR/../dotfiles/earlyoom/earlyoom" /etc/default/earlyoom
+fi
 
 # Deploy SDDM configuration and theme
 if [ -d "$SCRIPT_DIR/../dotfiles/sddm/sddm.conf.d" ]; then

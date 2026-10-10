@@ -10,6 +10,7 @@ mkinitcpio
 sudo
 reflector
 zram-generator
+earlyoom
 
 # Networking
 networkmanager
