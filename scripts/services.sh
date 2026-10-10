@@ -9,11 +9,17 @@ sudo systemctl enable NetworkManager.service
 sudo systemctl enable bluetooth.service
 sudo systemctl enable sddm.service
 
-# Deploy SDDM configuration
+# Deploy SDDM configuration and theme
 if [ -d "$SCRIPT_DIR/../dotfiles/sddm/sddm.conf.d" ]; then
-    echo "==> Deploying SDDM Sugar-Candy configuration..."
+    echo "==> Deploying SDDM configuration..."
     sudo mkdir -p /etc/sddm.conf.d
     sudo cp -r "$SCRIPT_DIR/../dotfiles/sddm/sddm.conf.d/"* /etc/sddm.conf.d/
+fi
+
+if [ -d "$SCRIPT_DIR/../dotfiles/sddm/sugar-candy-theme" ]; then
+    echo "==> Deploying SDDM Sugar-Candy avatar theme..."
+    sudo mkdir -p /usr/share/sddm/themes/sugar-candy
+    sudo cp -r "$SCRIPT_DIR/../dotfiles/sddm/sugar-candy-theme/"* /usr/share/sddm/themes/sugar-candy/
 fi
 
 sudo usermod -aG docker "$USER" 2>/dev/null || true
