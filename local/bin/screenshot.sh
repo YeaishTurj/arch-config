@@ -36,8 +36,8 @@ fi
 # This completely eliminates dropdown/context-menu auto-dismiss issues because grim captures
 # the frame before any GUI takes focus!
 if command -v satty >/dev/null 2>&1 && [ "$MODE" = "satty" ]; then
-  # Grab screen into stdout, pipe straight into satty in fullscreen crop mode
-  grim -t png - | satty \
+  # Grab screen with compression level 0 (instant <50ms capture) into satty
+  grim -l 0 -t png - | satty \
     --filename - \
     --fullscreen \
     --initial-tool crop \
