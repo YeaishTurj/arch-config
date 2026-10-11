@@ -290,7 +290,7 @@ hl.bind(
 -- SCREENSHOTS
 --------------------------------------------------
 
--- Selected region
+-- Selected region (Instant Freeze & Crop)
 hl.bind(
     "Print",
     hl.dsp.exec_cmd("screenshot.sh region")
@@ -300,4 +300,10 @@ hl.bind(
 hl.bind(
     "SHIFT + Print",
     hl.dsp.exec_cmd("screenshot.sh screen")
+)
+
+-- Delayed region screenshot (3 seconds timer)
+hl.bind(
+    "CTRL + Print",
+    hl.dsp.exec_cmd("screenshot.sh delay 3")
 )
