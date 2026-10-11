@@ -56,6 +56,7 @@ xdg-utils
 grim
 slurp
 satty
+hyprpicker
 wl-clipboard
 cliphist
 numlockx
