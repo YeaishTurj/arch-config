@@ -58,6 +58,7 @@ slurp
 satty
 hyprpicker
 wl-clipboard
+wtype
 cliphist
 numlockx
 nwg-look

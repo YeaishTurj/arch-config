@@ -15,6 +15,7 @@ sddm-sugar-candy-git
 # Launcher / Menus
 wlogout
 iwgtk
+bemoji
 
 # Input Method
 ibus-avro-git

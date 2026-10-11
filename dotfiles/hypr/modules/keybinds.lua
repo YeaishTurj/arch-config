@@ -208,6 +208,12 @@ hl.bind(
     hl.dsp.exec_cmd("clipboard-menu.sh")
 )
 
+-- Emoji Picker (bemoji + Fuzzel + wtype)
+hl.bind(
+    mainMod .. " + period",
+    hl.dsp.exec_cmd("emoji-picker.sh")
+)
+
 --------------------------------------------------
 -- AUDIO
 --------------------------------------------------
