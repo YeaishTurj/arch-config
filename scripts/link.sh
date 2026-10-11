@@ -116,6 +116,7 @@ link_item "$ROOT_DIR/dotfiles/zathura"       "$HOME/.config/zathura"
 link_item "$ROOT_DIR/dotfiles/fastfetch"     "$HOME/.config/fastfetch"
 link_item "$ROOT_DIR/dotfiles/pcmanfm"       "$HOME/.config/pcmanfm"
 link_item "$ROOT_DIR/dotfiles/yt-dlp"        "$HOME/.config/yt-dlp"
+link_item "$ROOT_DIR/dotfiles/satty"         "$HOME/.config/satty"
 
 # -----------------------------
 # ~/.config/environment.d

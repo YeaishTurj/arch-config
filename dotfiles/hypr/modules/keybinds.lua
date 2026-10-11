@@ -290,10 +290,10 @@ hl.bind(
 -- SCREENSHOTS
 --------------------------------------------------
 
--- Selected region (Instant Freeze & Crop)
+-- Interactive screenshot (Satty: Instant capture + crop/annotate)
 hl.bind(
     "Print",
-    hl.dsp.exec_cmd("screenshot.sh region")
+    hl.dsp.exec_cmd("screenshot.sh satty")
 )
 
 -- Entire screen

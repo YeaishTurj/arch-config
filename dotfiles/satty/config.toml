@@ -1,0 +1,19 @@
+[general]
+# Start fullscreen so you can crop anywhere across your desktop
+fullscreen = true
+
+# Exit Satty immediately after you copy or save
+early-exit = true
+
+# Select the crop tool right away when opening
+initial-tool = "crop"
+
+# Copy command
+copy-command = "wl-copy"
+
+# Output directory & filename pattern
+output-filename = "${HOME}/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+# Actions on Enter / Escape
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]

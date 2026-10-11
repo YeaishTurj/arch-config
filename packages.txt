@@ -55,6 +55,7 @@ xdg-desktop-portal-gtk
 xdg-utils
 grim
 slurp
+satty
 wl-clipboard
 cliphist
 numlockx
