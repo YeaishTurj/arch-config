@@ -131,10 +131,11 @@
     "format-disconnected": "󰤭 Disconnected",
     "format-alt": "󰤨 {ipaddr} ({signalStrength}%)",
     "tooltip": true,
-    "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nFreq: {frequency}MHz\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nClick: Open Wi-Fi Manager",
-    "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nClick: Open Network Manager",
-    "tooltip-format-disconnected": "Disconnected\nClick: Open Wi-Fi Manager",
-    "on-click": "iwgtk"
+    "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nFreq: {frequency}MHz\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nLeft-click: Wi-Fi Menu\nRight-click: Connection Editor",
+    "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nLeft-click: Wi-Fi Menu\nRight-click: Connection Editor",
+    "tooltip-format-disconnected": "Disconnected\nLeft-click: Connect Wi-Fi",
+    "on-click": "wifi-menu.sh",
+    "on-click-right": "nm-connection-editor"
   },
 
   "backlight": {

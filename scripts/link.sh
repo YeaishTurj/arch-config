@@ -137,6 +137,7 @@ link_item "$ROOT_DIR/local/bin/screenshot.sh"           "$HOME/.local/bin/screen
 link_item "$ROOT_DIR/local/bin/toggle-nightlight.sh"    "$HOME/.local/bin/toggle-nightlight.sh"
 link_item "$ROOT_DIR/local/bin/toggle-osk.sh"           "$HOME/.local/bin/toggle-osk.sh"
 link_item "$ROOT_DIR/local/bin/emoji-picker.sh"          "$HOME/.local/bin/emoji-picker.sh"
+link_item "$ROOT_DIR/local/bin/wifi-menu.sh"              "$HOME/.local/bin/wifi-menu.sh"
 
 # -----------------------------
 # ~/.local/lib (IPC bridge)
