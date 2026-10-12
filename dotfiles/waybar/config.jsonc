@@ -21,7 +21,6 @@
     "tray",
     "cpu",
     "memory",
-    "network",
     "backlight",
     "pulseaudio",
     "battery",
