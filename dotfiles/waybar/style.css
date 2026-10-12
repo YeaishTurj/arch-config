@@ -141,7 +141,8 @@ tooltip label {
   color: @green;
 }
 
-#network.disconnected {
+#network.disconnected,
+#network.disabled {
   color: @dim;
 }
 
