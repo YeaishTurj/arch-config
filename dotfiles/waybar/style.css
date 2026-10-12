@@ -64,6 +64,7 @@ tooltip label {
 #custom-keyboard,
 #custom-notification,
 #pulseaudio,
+#network,
 #backlight,
 #battery,
 #clock,
@@ -81,6 +82,7 @@ tooltip label {
 #custom-keyboard:hover,
 #custom-notification:hover,
 #pulseaudio:hover,
+#network:hover,
 #backlight:hover,
 #battery:hover,
 #clock:hover,
@@ -132,6 +134,14 @@ tooltip label {
 #custom-notification.dnd,
 #custom-notification.dnd-none,
 #custom-notification.dnd-notification {
+  color: @dim;
+}
+
+#network {
+  color: @green;
+}
+
+#network.disconnected {
   color: @dim;
 }
 

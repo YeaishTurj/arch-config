@@ -21,6 +21,7 @@
     "tray",
     "cpu",
     "memory",
+    "network",
     "backlight",
     "pulseaudio",
     "battery",
@@ -120,6 +121,20 @@
     "tooltip": true,
     "tooltip-format": "{used:0.1f}GiB / {total:0.1f}GiB ({percentage}%)",
     "on-click": "kitty -e btop"
+  },
+
+  "network": {
+    "interval": 5,
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-linked": "󰈀 {ifname} (No IP)",
+    "format-disconnected": "󰤭 Disconnected",
+    "format-alt": "󰤨 {ipaddr} ({signalStrength}%)",
+    "tooltip": true,
+    "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nFreq: {frequency}MHz\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nClick: Open Wi-Fi Manager",
+    "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nClick: Open Network Manager",
+    "tooltip-format-disconnected": "Disconnected\nClick: Open Wi-Fi Manager",
+    "on-click": "iwgtk"
   },
 
   "backlight": {
