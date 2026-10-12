@@ -125,12 +125,12 @@
 
   "network": {
     "interval": 5,
-    "format-wifi": "󰤨 {essid}",
-    "format-ethernet": "󰈀 {ipaddr}",
-    "format-linked": "󰈀 {ifname} (No IP)",
-    "format-disconnected": "󰤭 Disconnected",
-    "format-disabled": "󰤮 Off",
-    "format-alt": "󰤨 {ipaddr} ({signalStrength}%)",
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀 (No IP)",
+    "format-disconnected": "󰤭",
+    "format-disabled": "󰤮",
+    "format-alt": "󰤨 {essid} ({signalStrength}%)",
     "tooltip": true,
     "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nFreq: {frequency}MHz\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nLeft-click: Wi-Fi Menu\nRight-click: Connection Editor",
     "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nLeft-click: Wi-Fi Menu\nRight-click: Connection Editor",
