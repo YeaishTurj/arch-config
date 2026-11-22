@@ -21,11 +21,21 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 .
 ├── aur.txt
 ├── dotfiles
+│   ├── NetworkManager
+│   │   └── conf.d
+│   │       └── default-wifi-powersave-off.conf
+│   ├── earlyoom
+│   │   └── earlyoom
 │   ├── fastfetch
 │   │   └── config.jsonc
 │   ├── fuzzel
 │   │   └── fuzzel.ini
+│   ├── gtk-3.0
+│   │   └── settings.ini
+│   ├── gtk-4.0
+│   │   └── settings.ini
 │   ├── hypr
+│   │   ├── avatar.png
 │   │   ├── hyprland.lua
 │   │   ├── hyprlock.conf
 │   │   ├── hyprpaper.conf
@@ -41,37 +51,71 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   │       ├── misc.lua
 │   │       ├── monitors.lua
 │   │       ├── permissions.lua
+│   │       ├── plugins.lua
 │   │       ├── programs.lua
-│   │       └── rules.lua
+│   │       ├── rules.lua
+│   │       └── workspaces.lua
+│   ├── ibus
+│   │   └── ibus.conf
 │   ├── kitty
 │   │   ├── current-theme.conf
 │   │   ├── dark-theme.auto.conf
 │   │   └── kitty.conf
+│   ├── modules-load
+│   │   └── bbr.conf
 │   ├── mpv
 │   │   ├── input.conf
 │   │   ├── mpv.conf
 │   │   └── scripts
 │   │       └── aspect-cycle.lua
+│   ├── pcmanfm
+│   │   └── default
+│   │       └── pcmanfm.conf
+│   ├── satty
+│   │   └── config.toml
+│   ├── sddm
+│   │   ├── sddm.conf.d
+│   │   └── sugar-candy-theme
 │   ├── swaync
 │   │   ├── config.json
 │   │   └── style.css
+│   ├── sysctl
+│   │   ├── 99-network.conf
+│   │   └── 99-zram.conf
+│   ├── systemd
+│   │   ├── disable-acpi-wakeup.service
+│   │   ├── systemd-pcrphase-sysinit.service.d
+│   │   └── systemd-pcrphase.service.d
+│   ├── wallpapers
+│   │   └── wallpaper.png
 │   ├── waybar
 │   │   ├── config.jsonc
 │   │   └── style.css
 │   ├── wlogout
 │   │   ├── layout
 │   │   └── style.css
+│   ├── yt-dlp
+│   │   └── config
 │   └── zathura
 │       └── zathurarc
 ├── local
 │   ├── bin
-│   │   ├── alarm-manager
-│   │   ├── alarm-runner
+│   │   ├── audio-switcher.sh
 │   │   ├── brightness-control.sh
 │   │   ├── clipboard-menu.sh
+│   │   ├── emoji-picker.sh
 │   │   ├── hibernate.sh
+│   │   ├── install-dynamic-cursors.sh
+│   │   ├── screenshot.sh
+│   │   ├── suspend.sh
+│   │   ├── toggle-nightlight.sh
+│   │   ├── toggle-osk.sh
 │   │   ├── volume-control.sh
-│   │   └── waybar
+│   │   ├── waybar
+│   │   └── wifi-menu.sh
+│   ├── lib
+│   │   ├── libwaybar-hyprland-ipc.so
+│   │   └── waybar-hyprland-ipc.c
 │   └── share
 │       ├── power-menu
 │       │   ├── confirm.sh

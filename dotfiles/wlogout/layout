@@ -6,7 +6,7 @@
 }
 {
     "label" : "suspend",
-    "action" : "systemctl suspend",
+    "action" : "~/.local/bin/suspend.sh",
     "text" : "Suspend",
     "keybind" : "u"
 }

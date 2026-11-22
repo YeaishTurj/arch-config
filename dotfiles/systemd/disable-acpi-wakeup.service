@@ -1,0 +1,11 @@
+[Unit]
+Description=Disable spurious ACPI wakeup triggers (e.g. RP13 NVMe)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "grep -qE '^RP13[[:space:]]+S[0-9][[:space:]]+\\*enabled' /proc/acpi/wakeup && echo RP13 > /proc/acpi/wakeup || true"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

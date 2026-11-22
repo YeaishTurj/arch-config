@@ -1,10 +1,19 @@
+# Start in continuous mode (false = continuous, true = single page)
+set single-page-mode false
+set pages-per-row 1
+set scroll-page-aware true
+
+# Navigation & zoom
 map <Left> navigate previous
 map <Right> navigate next
 
 map Z adjust_window best-fit
 map z adjust_window width
 
-set selection-clipboard clipboard
+# Toggle continuous vs single-page view
+map C toggle_single_page_mode
 
-# Toggle color inversion
+# Toggle color inversion (dark mode)
 map c recolor
+
+set selection-clipboard clipboard

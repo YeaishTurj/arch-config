@@ -21,10 +21,10 @@ case "$choice" in
 ~/.local/share/power-menu/confirm.sh "systemctl reboot" "Restart"
         ;;
     "󰤄  Suspend")
-~/.local/share/power-menu/confirm.sh "systemctl suspend" "Suspend"
+~/.local/share/power-menu/confirm.sh "~/.local/bin/suspend.sh" "Suspend"
         ;;
     "󰒲  Hibernate")
-~/.local/share/power-menu/confirm.sh "systemctl hibernate" "Hibernate"
+~/.local/share/power-menu/confirm.sh "~/.local/bin/hibernate.sh" "Hibernate"
         ;;
     "󰌾  Lock")
         hyprlock

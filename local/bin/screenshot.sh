@@ -20,9 +20,41 @@ cleanup() {
   fi
   # Safety cleanup for any rogue freeze process
   pidof -q hyprpicker && pkill hyprpicker 2>/dev/null || true
-  [ -n "${TMP_FULL:-}" ] && [ -f "$TMP_FULL" ] && rm -f "$TMP_FULL"
+  [ -n "${TMP_FILE:-}" ] && [ -f "$TMP_FILE" ] && rm -f "$TMP_FILE"
 }
 trap cleanup EXIT INT TERM
+
+prompt_save() {
+  local tmp="$1"
+  local dest="$2"
+  local label="$3"
+
+  # Always copy immediately to clipboard
+  wl-copy --type image/png < "$tmp"
+
+  # Ask user via SwayNC notification action buttons
+  local action
+  action=$(notify-send \
+    -a "Screenshot" \
+    -i "$tmp" \
+    -t 10000 \
+    --action="save=💾 Save" \
+    --action="close=❌ Close" \
+    "${label} Copied" \
+    "Image is in clipboard.\nClick <b>Save</b> to store in Pictures." 2>/dev/null || true)
+
+  if [ "$action" = "save" ]; then
+    mv "$tmp" "$dest"
+    notify-send \
+      -a "Screenshot" \
+      -i "$dest" \
+      -t 2500 \
+      "Screenshot Saved" \
+      "Saved to\n<b>${dest##*/}</b>"
+  else
+    rm -f "$tmp"
+  fi
+}
 
 if [ "$MODE" = "delay" ]; then
   notify-send -t 1500 -a "Screenshot" "Screenshot Timer" "Capturing in ${DELAY_SEC} seconds..."
@@ -31,9 +63,9 @@ if [ "$MODE" = "delay" ]; then
 fi
 
 if [ "$MODE" = "screen" ]; then
-  grim "$FILE" || exit 1
-  wl-copy < "$FILE"
-  notify-send -a "Screenshot" -i "$FILE" "Screenshot Saved" "Full screen copied to clipboard and saved to\n<b>${FILE##*/}</b>"
+  TMP_FILE=$(mktemp /tmp/screenshot_XXXXXX.png)
+  grim "$TMP_FILE" || exit 1
+  prompt_save "$TMP_FILE" "$FILE" "Full Screen"
   exit 0
 fi
 
@@ -64,15 +96,8 @@ if [ -z "$GEOM" ]; then
   exit 0
 fi
 
-# Capture the exact geometry with grim
-grim -g "$GEOM" "$FILE" || exit 1
+# Capture the exact geometry with grim into a temporary file
+TMP_FILE=$(mktemp /tmp/screenshot_XXXXXX.png)
+grim -g "$GEOM" "$TMP_FILE" || exit 1
 
-# Copy to clipboard
-wl-copy < "$FILE"
-
-# Send desktop notification
-notify-send \
-  -a "Screenshot" \
-  -i "$FILE" \
-  "Screenshot Saved" \
-  "Copied to clipboard and saved to\n<b>${FILE##*/}</b>"
+prompt_save "$TMP_FILE" "$FILE" "Region Screenshot"

@@ -117,6 +117,8 @@ link_item "$ROOT_DIR/dotfiles/fastfetch"     "$HOME/.config/fastfetch"
 link_item "$ROOT_DIR/dotfiles/pcmanfm"       "$HOME/.config/pcmanfm"
 link_item "$ROOT_DIR/dotfiles/yt-dlp"        "$HOME/.config/yt-dlp"
 link_item "$ROOT_DIR/dotfiles/satty"         "$HOME/.config/satty"
+link_item "$ROOT_DIR/dotfiles/gtk-3.0"       "$HOME/.config/gtk-3.0"
+link_item "$ROOT_DIR/dotfiles/gtk-4.0"       "$HOME/.config/gtk-4.0"
 
 # -----------------------------
 # ~/.config/environment.d
@@ -128,6 +130,7 @@ link_item "$ROOT_DIR/dotfiles/ibus/ibus.conf" "$HOME/.config/environment.d/ibus.
 # ~/.local/bin
 # -----------------------------
 link_item "$ROOT_DIR/local/bin/hibernate.sh"           "$HOME/.local/bin/hibernate.sh"
+link_item "$ROOT_DIR/local/bin/suspend.sh"             "$HOME/.local/bin/suspend.sh"
 link_item "$ROOT_DIR/local/bin/waybar"                 "$HOME/.local/bin/waybar"
 link_item "$ROOT_DIR/local/bin/volume-control.sh"      "$HOME/.local/bin/volume-control.sh"
 link_item "$ROOT_DIR/local/bin/brightness-control.sh"  "$HOME/.local/bin/brightness-control.sh"
@@ -138,9 +141,10 @@ link_item "$ROOT_DIR/local/bin/toggle-nightlight.sh"    "$HOME/.local/bin/toggle
 link_item "$ROOT_DIR/local/bin/toggle-osk.sh"           "$HOME/.local/bin/toggle-osk.sh"
 link_item "$ROOT_DIR/local/bin/emoji-picker.sh"          "$HOME/.local/bin/emoji-picker.sh"
 link_item "$ROOT_DIR/local/bin/wifi-menu.sh"              "$HOME/.local/bin/wifi-menu.sh"
+link_item "$ROOT_DIR/local/bin/install-dynamic-cursors.sh" "$HOME/.local/bin/install-dynamic-cursors.sh"
 
 # -----------------------------
-# ~/.local/lib (IPC bridge)
+# ~/.local/lib (IPC bridge & Hyprland plugins)
 # -----------------------------
 if [ -f "$ROOT_DIR/local/lib/waybar-hyprland-ipc.c" ]; then
     echo "==> Building Waybar Hyprland IPC bridge..."
@@ -148,6 +152,12 @@ if [ -f "$ROOT_DIR/local/lib/waybar-hyprland-ipc.c" ]; then
         -o "$ROOT_DIR/local/lib/libwaybar-hyprland-ipc.so" -ldl 2>/dev/null || true
     mkdir -p "$HOME/.local/lib"
     link_item "$ROOT_DIR/local/lib/libwaybar-hyprland-ipc.so" "$HOME/.local/lib/libwaybar-hyprland-ipc.so"
+fi
+
+# Build Hyprland dynamic-cursors plugin if missing
+if [ ! -f "$HOME/.local/lib/hyprland/dynamic-cursors.so" ]; then
+    echo "==> Building Hyprland dynamic-cursors plugin..."
+    bash "$ROOT_DIR/local/bin/install-dynamic-cursors.sh" 2>/dev/null || true
 fi
 
 chmod +x "$ROOT_DIR"/local/bin/* 2>/dev/null || true
@@ -159,6 +169,15 @@ link_item "$ROOT_DIR/local/share/power-menu" "$HOME/.local/share/power-menu"
 link_item "$ROOT_DIR/local/share/wifi-menu"  "$HOME/.local/share/wifi-menu"
 
 chmod +x "$ROOT_DIR"/local/share/power-menu/*.sh "$ROOT_DIR"/local/share/wifi-menu/*.sh 2>/dev/null || true
+
+# -----------------------------
+# ~/Pictures/Wallpapers
+# -----------------------------
+mkdir -p "$HOME/Pictures/Wallpapers"
+if [ ! -f "$HOME/Pictures/Wallpapers/wallpaper.png" ] && [ -f "$ROOT_DIR/dotfiles/wallpapers/wallpaper.png" ]; then
+    cp "$ROOT_DIR/dotfiles/wallpapers/wallpaper.png" "$HOME/Pictures/Wallpapers/wallpaper.png"
+    echo "✓ Default wallpaper deployed to $HOME/Pictures/Wallpapers/wallpaper.png"
+fi
 
 echo
 echo "======================================"

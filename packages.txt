@@ -41,6 +41,7 @@ gvfs-mtp
 hyprland
 hyprpaper
 hyprlock
+hypridle
 hyprpolkitagent
 hyprsunset
 uwsm
@@ -76,6 +77,7 @@ helvum
 pamixer
 playerctl
 libpulse
+sof-firmware
 
 # Bluetooth
 bluez
@@ -193,3 +195,5 @@ winetricks
 proton-vpn-cli
 postgresql
 jre17-openjdk
+python-pyqt6
+python-pyqt6-webengine

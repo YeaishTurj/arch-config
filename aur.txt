@@ -16,6 +16,7 @@ sddm-sugar-candy-git
 wlogout
 iwgtk
 bemoji
+wvkbd
 
 # Input Method
 ibus-avro-git

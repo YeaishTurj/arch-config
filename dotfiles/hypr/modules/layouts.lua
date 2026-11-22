@@ -1,7 +1,7 @@
 -- Dwindle Layout
 hl.config({
     dwindle = {
-        preserve_split = false,
+        preserve_split = true,
         smart_split = true,
         smart_resizing = true,
         default_split_ratio = 1.0,

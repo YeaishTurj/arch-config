@@ -51,27 +51,44 @@ hl.bind(mainMod .. " + RETURN",
     hl.dsp.window.fullscreen({ action = "toggle" })
 )
 
+-- Monocle / Maximized (keeps bar and status)
+hl.bind(mainMod .. " + M",
+    hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" })
+)
+
 --------------------------------------------------
 -- WORKSPACE NAVIGATION
 --------------------------------------------------
 
--- Previous workspace
+-- Previous workspace (Arrow & Bracket)
 hl.bind(mainMod .. " + left",
     hl.dsp.focus({ workspace = "-1" })
 )
+hl.bind(mainMod .. " + bracketleft",
+    hl.dsp.focus({ workspace = "-1" })
+)
 
--- Next workspace
+-- Next workspace (Arrow & Bracket)
 hl.bind(mainMod .. " + right",
     hl.dsp.focus({ workspace = "+1" })
 )
+hl.bind(mainMod .. " + bracketright",
+    hl.dsp.focus({ workspace = "+1" })
+)
 
--- Move active window to previous workspace
+-- Move active window to previous workspace (Arrow & Bracket)
 hl.bind(mainMod .. " + SHIFT + left",
     hl.dsp.window.move({ workspace = "-1" })
 )
+hl.bind(mainMod .. " + SHIFT + bracketleft",
+    hl.dsp.window.move({ workspace = "-1" })
+)
 
--- Move active window to next workspace
+-- Move active window to next workspace (Arrow & Bracket)
 hl.bind(mainMod .. " + SHIFT + right",
+    hl.dsp.window.move({ workspace = "+1" })
+)
+hl.bind(mainMod .. " + SHIFT + bracketright",
     hl.dsp.window.move({ workspace = "+1" })
 )
 
@@ -79,12 +96,18 @@ hl.bind(mainMod .. " + SHIFT + right",
 -- WINDOW FOCUS
 --------------------------------------------------
 
--- Ctrl + Alt + Arrow
+-- Ctrl + Alt + Arrow & Brackets
 hl.bind("CTRL + ALT + left",
+    hl.dsp.focus({ direction = "left" })
+)
+hl.bind("CTRL + ALT + bracketleft",
     hl.dsp.focus({ direction = "left" })
 )
 
 hl.bind("CTRL + ALT + right",
+    hl.dsp.focus({ direction = "right" })
+)
+hl.bind("CTRL + ALT + bracketright",
     hl.dsp.focus({ direction = "right" })
 )
 
@@ -175,12 +198,12 @@ hl.bind(
 -- Mouse wheel
 hl.bind(
     mainMod .. " + mouse_down",
-    hl.dsp.focus({ workspace = "e+1" })
+    hl.dsp.focus({ workspace = "+1" })
 )
 
 hl.bind(
     mainMod .. " + mouse_up",
-    hl.dsp.focus({ workspace = "e-1" })
+    hl.dsp.focus({ workspace = "-1" })
 )
 
 --------------------------------------------------

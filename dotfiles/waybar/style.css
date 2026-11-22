@@ -1,21 +1,24 @@
 /* --------------------------------------------------
  * Waybar — Performance-first Tokyo-Night theme
- * No transitions · No shadows · Flat surfaces
+ * Full-width flat bar · Decluttered drawers · Color-coded pills
  * -------------------------------------------------- */
 
-@define-color bg     #1a1b26;
+@define-color bg      #1a1b26;
 @define-color surface #24283b;
-@define-color hover  #2f3549;
-@define-color fg     #c0caf5;
-@define-color muted  #a9b1d6;
-@define-color blue   #7aa2f7;
-@define-color green  #9ece6a;
-@define-color yellow #e0af68;
-@define-color red    #f7768e;
-@define-color dim    #565f89;
+@define-color hover   #2f3549;
+@define-color fg      #c0caf5;
+@define-color muted   #a9b1d6;
+@define-color blue    #7aa2f7;
+@define-color cyan    #7dcfff;
+@define-color purple  #bb9af7;
+@define-color green   #9ece6a;
+@define-color yellow  #e0af68;
+@define-color orange  #ff9e64;
+@define-color red     #f7768e;
+@define-color dim     #565f89;
 
 * {
-  font-family: "JetBrainsMono Nerd Font";
+  font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 13px;
   font-weight: 600;
   min-height: 0;
@@ -26,12 +29,14 @@
   box-shadow: none;
 }
 
+/* Full-width Waybar */
 window#waybar {
   background: @bg;
   color: @fg;
   border-bottom: 1px solid @blue;
 }
 
+/* Tooltips */
 tooltip {
   background: @surface;
   color: @fg;
@@ -45,9 +50,46 @@ tooltip label {
   font-family: "JetBrainsMono Nerd Font", monospace;
 }
 
-#window {
-  padding: 0 12px;
+/* --------------------------------------------------
+ * Left: Workspaces & Submap
+ * -------------------------------------------------- */
+
+#workspaces {
+  margin: 4px 6px;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  margin: 0 2px;
   color: @muted;
+  background: transparent;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+#workspaces button:hover {
+  background: @hover;
+  color: @fg;
+}
+
+#workspaces button.empty {
+  color: @dim;
+}
+
+#workspaces button.visible {
+  color: @fg;
+  background: @surface;
+}
+
+#workspaces button.active {
+  background: @blue;
+  color: @bg;
+  font-weight: 700;
+}
+
+#workspaces button.urgent {
+  background: @red;
+  color: @bg;
 }
 
 #submap {
@@ -59,37 +101,71 @@ tooltip label {
   font-weight: 700;
 }
 
+/* --------------------------------------------------
+ * Center: Window Title
+ * -------------------------------------------------- */
 
-#custom-clipboard,
-#custom-keyboard,
-#custom-notification,
-#pulseaudio,
-#network,
-#backlight,
-#battery,
-#clock,
-#tray,
-#cpu,
-#memory {
-  padding: 0 9px;
-  margin: 4px 2px;
-  color: @fg;
-  background: transparent;
-  border-radius: 7px;
+#window {
+  padding: 0 12px;
+  color: @muted;
+  font-weight: 600;
 }
 
+/* --------------------------------------------------
+ * Right: Drawers & Color-Coded Module Pills
+ * -------------------------------------------------- */
+
+/* Base pill shape */
+#custom-notification,
+#custom-clipboard,
+#custom-keyboard,
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#network,
+#battery,
+#clock,
+#tray {
+  padding: 0 9px;
+  margin: 4px 2px;
+  border-radius: 7px;
+  color: @fg;
+  background: transparent;
+}
+
+#custom-notification:hover,
 #custom-clipboard:hover,
 #custom-keyboard:hover,
-#custom-notification:hover,
+#cpu:hover,
+#memory:hover,
+#backlight:hover,
 #pulseaudio:hover,
 #network:hover,
-#backlight:hover,
 #battery:hover,
 #clock:hover,
-#tray:hover,
-#cpu:hover,
-#memory:hover {
+#tray:hover {
   background: @hover;
+}
+
+/* Drawer Groups - Visual Separation */
+#tools,
+#group-tools {
+  border-radius: 7px;
+  margin-right: 6px;
+}
+
+#hardware,
+#group-hardware {
+  border-radius: 7px;
+  margin-left: 4px;
+  margin-right: 6px;
+}
+
+/* Tools Group (Notification leader, clipboard, keyboard) */
+#custom-notification {
+  color: @purple;
+  font-size: 15px;
 }
 
 #custom-clipboard {
@@ -102,8 +178,15 @@ tooltip label {
   font-size: 14px;
 }
 
+#custom-notification.dnd,
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+  color: @dim;
+}
+
+/* Hardware Group (CPU leader, Memory drawer child) */
 #cpu {
-  color: @blue;
+  color: @cyan;
 }
 
 #cpu.warning {
@@ -126,28 +209,23 @@ tooltip label {
   color: @red;
 }
 
-#custom-notification {
+/* Backlight */
+#backlight {
+  color: @orange;
+}
+
+/* Audio */
+#pulseaudio {
   color: @blue;
-  font-size: 15px;
-}
-
-#custom-notification.dnd,
-#custom-notification.dnd-none,
-#custom-notification.dnd-notification {
-  color: @dim;
-}
-
-#network {
-  color: @green;
-}
-
-#network.disconnected,
-#network.disabled {
-  color: @dim;
 }
 
 #pulseaudio.muted {
   color: @dim;
+}
+
+/* Battery */
+#battery {
+  color: @green;
 }
 
 #battery.warning {
@@ -163,6 +241,13 @@ tooltip label {
   color: @green;
 }
 
+/* Clock */
+#clock {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Tray */
 #tray {
   padding: 0 7px;
 }
@@ -177,6 +262,7 @@ tooltip label {
   border-radius: 5px;
 }
 
+/* Power Button */
 #custom-power {
   color: @red;
   background: @surface;
@@ -192,40 +278,4 @@ tooltip label {
   background: @red;
   color: @bg;
   border-color: @red;
-}
-
-#workspaces {
-  margin: 4px 8px;
-}
-
-#workspaces button {
-  padding: 0 10px;
-  margin: 0 3px;
-  color: @muted;
-  background: transparent;
-  border-radius: 7px;
-}
-
-#workspaces button:hover {
-  background: @hover;
-  color: @fg;
-}
-
-#workspaces button.empty {
-  color: @dim;
-}
-
-#workspaces button.visible {
-  color: @fg;
-  background: @surface;
-}
-
-#workspaces button.active {
-  background: @blue;
-  color: @bg;
-}
-
-#workspaces button.urgent {
-  background: @red;
-  color: @bg;
 }

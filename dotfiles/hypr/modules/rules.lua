@@ -61,6 +61,10 @@ hl.window_rule({
 
     float = true,
     pin = true,
+    size = "640 360",
+    move = "100%-660 100%-380",
+    opacity = "0.92 0.78",
+    suppress_event = "activate fullscreen maximize",
 })
 
 -- Common dialogs
@@ -71,5 +75,97 @@ hl.window_rule({
     },
 
     float = true,
+    center = true,
+})
+
+-- Polkit authentication agent
+hl.window_rule({
+    name = "polkit-agent",
+    match = {
+        class = "hyprpolkitagent|polkit-gnome-authentication-agent-1|org.freedesktop.impl.portal.desktop.hyprland",
+    },
+
+    float = true,
+    center = true,
+    pin = true,
+})
+
+-- Generic GTK/Qt dialogs ("Confirm", "Warning", "About", etc.)
+hl.window_rule({
+    name = "generic-dialogs",
+    match = {
+        title = "^(Confirm|Warning|Error|About|Properties|Preferences|Settings)$",
+    },
+
+    float = true,
+    center = true,
+})
+
+-- Color picker windows
+hl.window_rule({
+    name = "color-picker",
+    match = {
+        title = "Color Picker|Pick a Color|Choose Color",
+    },
+
+    float = true,
+    center = true,
+})
+
+-- PipeWire Volume Control
+hl.window_rule({
+    name = "pwvucontrol",
+    match = {
+        class = "com.saivert.pwvucontrol|pwvucontrol",
+    },
+
+    float = true,
+    size = "900 600",
+    center = true,
+})
+
+-- Bluetooth Manager
+hl.window_rule({
+    name = "blueman-manager",
+    match = {
+        class = "blueman-manager|.blueman-manager-wrapped",
+    },
+
+    float = true,
+    size = "800 500",
+    center = true,
+})
+
+-- Chat apps: WhatsApp Lite and Messenger Lite (floating)
+hl.window_rule({
+    name = "whatsapp-lite",
+    match = {
+        class = "whatsapp-lite",
+    },
+
+    float = true,
+    size = "1120 780",
+    center = true,
+})
+
+hl.window_rule({
+    name = "messenger-lite",
+    match = {
+        class = "messenger-lite",
+    },
+
+    float = true,
+    size = "1120 780",
+    center = true,
+})
+
+hl.window_rule({
+    name = "youtube-lite",
+    match = {
+        class = "youtube-lite",
+    },
+
+    float = true,
+    size = "1280 800",
     center = true,
 })
