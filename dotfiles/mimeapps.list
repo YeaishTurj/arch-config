@@ -1,0 +1,30 @@
+[Default Applications]
+text/html=google-chrome.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+text/plain=featherpad.desktop
+application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
+image/png=org.gnome.Loupe.desktop
+inode/directory=pcmanfm.desktop
+x-scheme-handler/bruno=bruno.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/svg+xml=org.gnome.Loupe.desktop
+video/webm=mpv.desktop
+image/webp=org.gnome.Loupe.desktop
+x-scheme-handler/claude=com.anthropic.Claude.desktop
+text/x-tex=featherpad.desktop
+x-scheme-handler/tldraw-offline=tldraw-offline.desktop
+
+[Added Associations]
+text/plain=featherpad.desktop;
+application/pdf=org.pwmt.zathura-pdf-mupdf.desktop;
+image/png=org.gnome.Loupe.desktop;
+text/x-shellscript=featherpad.desktop;
+image/jpeg=org.gnome.Loupe.desktop;
+image/svg+xml=org.gnome.Loupe.desktop;
+video/webm=mpv.desktop;
+image/webp=org.gnome.Loupe.desktop;
+text/x-tex=featherpad.desktop;
+inode/directory=mpv.desktop;

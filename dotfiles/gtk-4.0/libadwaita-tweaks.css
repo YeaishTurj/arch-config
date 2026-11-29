@@ -1,0 +1,17 @@
+window,
+dialog {
+    border-radius: 12px;
+}
+
+button {
+    border-radius: 8px;
+}
+
+entry {
+    border-radius: 8px;
+}
+
+popover,
+menu {
+    border-radius: 10px;
+}

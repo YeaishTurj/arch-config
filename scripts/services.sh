@@ -11,6 +11,14 @@ sudo systemctl enable NetworkManager.service
 sudo systemctl enable bluetooth.service
 sudo systemctl enable sddm.service
 sudo systemctl enable earlyoom.service 2>/dev/null || true
+sudo systemctl enable docker.service 2>/dev/null || true
+sudo systemctl enable libvirtd.service 2>/dev/null || true
+sudo systemctl enable power-profiles-daemon.service 2>/dev/null || true
+sudo systemctl enable tailscaled.service 2>/dev/null || true
+sudo systemctl enable avahi-daemon.service 2>/dev/null || true
+sudo systemctl enable systemd-timesyncd.service 2>/dev/null || true
+sudo systemctl enable fstrim.timer 2>/dev/null || true
+sudo systemctl enable paccache.timer 2>/dev/null || true
 
 # Deploy kernel modules load configuration
 if [ -d "$SCRIPT_DIR/../dotfiles/modules-load" ]; then

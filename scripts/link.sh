@@ -117,8 +117,19 @@ link_item "$ROOT_DIR/dotfiles/fastfetch"     "$HOME/.config/fastfetch"
 link_item "$ROOT_DIR/dotfiles/pcmanfm"       "$HOME/.config/pcmanfm"
 link_item "$ROOT_DIR/dotfiles/yt-dlp"        "$HOME/.config/yt-dlp"
 link_item "$ROOT_DIR/dotfiles/satty"         "$HOME/.config/satty"
+link_item "$ROOT_DIR/dotfiles/mimeapps.list" "$HOME/.config/mimeapps.list"
+link_item "$ROOT_DIR/dotfiles/user-dirs.dirs" "$HOME/.config/user-dirs.dirs"
 link_item "$ROOT_DIR/dotfiles/gtk-3.0"       "$HOME/.config/gtk-3.0"
-link_item "$ROOT_DIR/dotfiles/gtk-4.0"       "$HOME/.config/gtk-4.0"
+
+mkdir -p "$HOME/.config/gtk-4.0"
+link_item "$ROOT_DIR/dotfiles/gtk-4.0/settings.ini"          "$HOME/.config/gtk-4.0/settings.ini"
+link_item "$ROOT_DIR/dotfiles/gtk-4.0/libadwaita.css"        "$HOME/.config/gtk-4.0/libadwaita.css"
+link_item "$ROOT_DIR/dotfiles/gtk-4.0/libadwaita-tweaks.css" "$HOME/.config/gtk-4.0/libadwaita-tweaks.css"
+if [ -d "/usr/share/themes/adw-gtk3-dark/gtk-4.0" ]; then
+    ln -sfn "/usr/share/themes/adw-gtk3-dark/gtk-4.0/assets"       "$HOME/.config/gtk-4.0/assets"
+    ln -sfn "/usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk.css"      "$HOME/.config/gtk-4.0/gtk.css"
+    ln -sfn "/usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/gtk-dark.css"
+fi
 
 # -----------------------------
 # ~/.config/environment.d
@@ -161,7 +172,9 @@ if [ ! -d "$HOME/repos/whatsapp-lite" ]; then
     echo "==> Cloning whatsapp-lite..."
     git clone https://github.com/YeaishTurj/whatsapp-lite.git "$HOME/repos/whatsapp-lite" 2>/dev/null || true
 fi
-if [ -f "$HOME/repos/whatsapp-lite/src/whatsapp-lite.py" ]; then
+if [ -f "$HOME/repos/whatsapp-lite/install.sh" ]; then
+    bash "$HOME/repos/whatsapp-lite/install.sh" 2>/dev/null || true
+elif [ -f "$HOME/repos/whatsapp-lite/src/whatsapp-lite.py" ]; then
     link_item "$HOME/repos/whatsapp-lite/src/whatsapp-lite.py" "$HOME/.local/bin/whatsapp-lite"
 fi
 
@@ -169,7 +182,9 @@ if [ ! -d "$HOME/repos/messenger-lite" ]; then
     echo "==> Cloning messenger-lite..."
     git clone https://github.com/YeaishTurj/messenger-lite.git "$HOME/repos/messenger-lite" 2>/dev/null || true
 fi
-if [ -f "$HOME/repos/messenger-lite/src/messenger-lite.py" ]; then
+if [ -f "$HOME/repos/messenger-lite/install.sh" ]; then
+    bash "$HOME/repos/messenger-lite/install.sh" 2>/dev/null || true
+elif [ -f "$HOME/repos/messenger-lite/src/messenger-lite.py" ]; then
     link_item "$HOME/repos/messenger-lite/src/messenger-lite.py" "$HOME/.local/bin/messenger-lite"
 fi
 

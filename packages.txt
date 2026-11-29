@@ -110,7 +110,8 @@ htop
 tree
 less
 nano
-nvim
+vim
+neovim
 man-db
 
 # Browsers

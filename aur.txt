@@ -6,7 +6,6 @@ google-chrome
 visual-studio-code-bin
 antigravity-ide
 bruno-bin
-puku-editor-bin
 k6
 
 # Display Manager
@@ -26,7 +25,7 @@ pwvucontrol
 
 # File Transfer
 localsend-bin
-xdman_gtk
+xdman-bin
 
 # AUR Helper
 yay
