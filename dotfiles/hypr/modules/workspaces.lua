@@ -17,6 +17,5 @@ for i = 6, 9 do
         workspace = tostring(i),
         monitor = "HDMI-A-1",
         default = (i == 6),
-        persistent = true,
     })
 end

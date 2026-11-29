@@ -127,6 +127,13 @@ mkdir -p "$HOME/.config/environment.d"
 link_item "$ROOT_DIR/dotfiles/ibus/ibus.conf" "$HOME/.config/environment.d/ibus.conf"
 
 # -----------------------------
+# Shell (~/.bashrc)
+# -----------------------------
+if [ -f "$ROOT_DIR/dotfiles/bash/.bashrc" ]; then
+    link_item "$ROOT_DIR/dotfiles/bash/.bashrc" "$HOME/.bashrc"
+fi
+
+# -----------------------------
 # ~/.local/bin
 # -----------------------------
 link_item "$ROOT_DIR/local/bin/hibernate.sh"           "$HOME/.local/bin/hibernate.sh"
@@ -142,6 +149,29 @@ link_item "$ROOT_DIR/local/bin/toggle-osk.sh"           "$HOME/.local/bin/toggle
 link_item "$ROOT_DIR/local/bin/emoji-picker.sh"          "$HOME/.local/bin/emoji-picker.sh"
 link_item "$ROOT_DIR/local/bin/wifi-menu.sh"              "$HOME/.local/bin/wifi-menu.sh"
 link_item "$ROOT_DIR/local/bin/install-dynamic-cursors.sh" "$HOME/.local/bin/install-dynamic-cursors.sh"
+if [ -f "$ROOT_DIR/resume_session.sh" ]; then
+    link_item "$ROOT_DIR/resume_session.sh" "$HOME/.local/bin/resume-arch-config-chat"
+fi
+
+# -----------------------------
+# Companion Apps (WhatsApp Lite & Messenger Lite)
+# -----------------------------
+mkdir -p "$HOME/repos"
+if [ ! -d "$HOME/repos/whatsapp-lite" ]; then
+    echo "==> Cloning whatsapp-lite..."
+    git clone https://github.com/YeaishTurj/whatsapp-lite.git "$HOME/repos/whatsapp-lite" 2>/dev/null || true
+fi
+if [ -f "$HOME/repos/whatsapp-lite/src/whatsapp-lite.py" ]; then
+    link_item "$HOME/repos/whatsapp-lite/src/whatsapp-lite.py" "$HOME/.local/bin/whatsapp-lite"
+fi
+
+if [ ! -d "$HOME/repos/messenger-lite" ]; then
+    echo "==> Cloning messenger-lite..."
+    git clone https://github.com/YeaishTurj/messenger-lite.git "$HOME/repos/messenger-lite" 2>/dev/null || true
+fi
+if [ -f "$HOME/repos/messenger-lite/src/messenger-lite.py" ]; then
+    link_item "$HOME/repos/messenger-lite/src/messenger-lite.py" "$HOME/.local/bin/messenger-lite"
+fi
 
 # -----------------------------
 # ~/.local/lib (IPC bridge & Hyprland plugins)

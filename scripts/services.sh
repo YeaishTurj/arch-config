@@ -83,5 +83,6 @@ systemctl --user enable pipewire.socket 2>/dev/null || true
 systemctl --user enable pipewire-pulse.socket 2>/dev/null || true
 systemctl --user enable wireplumber.service 2>/dev/null || true
 systemctl --user enable hyprpolkitagent.service 2>/dev/null || true
+systemctl --user enable hypridle.service 2>/dev/null || true
 
 echo "✓ Services enabled."

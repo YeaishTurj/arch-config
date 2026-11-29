@@ -169,3 +169,73 @@ hl.window_rule({
     size = "1280 800",
     center = true,
 })
+
+-- Network & System Utilities
+hl.window_rule({
+    name = "network-tools",
+    match = {
+        class = "nm-connection-editor|org.twpayne.iwgtk|iwgtk|nwg-look",
+    },
+
+    float = true,
+    size = "800 550",
+    center = true,
+})
+
+-- PipeWire Audio Patchbay
+hl.window_rule({
+    name = "helvum",
+    match = {
+        class = "org.pipewire.Helvum|helvum",
+    },
+
+    float = true,
+    size = "900 600",
+    center = true,
+})
+
+-- Android Screen Mirroring (preserve aspect ratio)
+hl.window_rule({
+    name = "scrcpy",
+    match = {
+        class = "scrcpy",
+    },
+
+    float = true,
+    center = true,
+})
+
+-- LocalSend (AirDrop alternative)
+hl.window_rule({
+    name = "localsend",
+    match = {
+        class = "org.localsend.localsend_app|localsend_app|localsend",
+    },
+
+    float = true,
+    size = "850 650",
+    center = true,
+})
+
+-- Media & Quick Viewers
+hl.window_rule({
+    name = "media-previewers",
+    match = {
+        class = "org.gnome.Loupe|featherpad|gsimplecal",
+    },
+
+    float = true,
+    center = true,
+})
+
+-- Standalone MPV Video Player
+hl.window_rule({
+    name = "mpv",
+    match = {
+        class = "mpv",
+    },
+
+    float = true,
+    size = "1100 650",
+    center = true,
+})

@@ -120,6 +120,34 @@ hl.bind("CTRL + ALT + down",
 )
 
 --------------------------------------------------
+-- MONITOR FOCUS & WINDOW MOVE
+--------------------------------------------------
+
+-- Focus primary / secondary monitor (Super + Up/Down)
+hl.bind(mainMod .. " + up",
+    hl.dsp.focus({ monitor = "-1" })
+)
+
+hl.bind(mainMod .. " + down",
+    hl.dsp.focus({ monitor = "+1" })
+)
+
+-- Move active window to previous/next monitor
+hl.bind(mainMod .. " + CTRL + left",
+    hl.dsp.window.move({ monitor = "-1" })
+)
+hl.bind(mainMod .. " + CTRL + bracketleft",
+    hl.dsp.window.move({ monitor = "-1" })
+)
+
+hl.bind(mainMod .. " + CTRL + right",
+    hl.dsp.window.move({ monitor = "+1" })
+)
+hl.bind(mainMod .. " + CTRL + bracketright",
+    hl.dsp.window.move({ monitor = "+1" })
+)
+
+--------------------------------------------------
 -- WINDOW SWAP
 --------------------------------------------------
 

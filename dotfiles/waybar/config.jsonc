@@ -28,7 +28,6 @@
   "hyprland/workspaces": {
     "format": "{name}",
     "sort-by": "number",
-    "disable-scroll": false,
     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"-1\"})'",
     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"+1\"})'",
     "all-outputs": false,
