@@ -82,7 +82,27 @@ if [ -d "$SCRIPT_DIR/../dotfiles/systemd" ]; then
     sudo systemctl daemon-reload
 fi
 
-sudo usermod -aG docker "$USER" 2>/dev/null || true
+# Deploy zram-generator configuration
+if [ -f "$SCRIPT_DIR/../dotfiles/systemd/zram-generator.conf" ]; then
+    echo "==> Deploying zram-generator configuration..."
+    sudo mkdir -p /etc/systemd
+    sudo cp "$SCRIPT_DIR/../dotfiles/systemd/zram-generator.conf" /etc/systemd/zram-generator.conf
+fi
+
+# Deploy Docker data-root configuration if secondary HDD is mounted
+if [ -f "$SCRIPT_DIR/../dotfiles/docker/daemon.json" ] && [ -d "/mnt/hdd" ]; then
+    echo "==> Deploying Docker daemon.json (/mnt/hdd/docker)..."
+    sudo mkdir -p /etc/docker /mnt/hdd/docker
+    sudo cp "$SCRIPT_DIR/../dotfiles/docker/daemon.json" /etc/docker/daemon.json
+fi
+
+sudo usermod -aG docker,libvirt,seat "$USER" 2>/dev/null || true
+
+# Set IBus engine switch shortcut (Alt+Shift_L) if gsettings is available
+if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.freedesktop.ibus.general.hotkey next-engine "['Alt+Shift_L']" 2>/dev/null || true
+    gsettings set org.freedesktop.ibus.general.hotkey next-engine-in-menu "['Alt+Shift_L']" 2>/dev/null || true
+fi
 
 echo "==> Enabling user services..."
 

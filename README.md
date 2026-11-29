@@ -2,6 +2,8 @@
 
 My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arch Linux development environment on a fresh installation.
 
+> 📖 **Troubleshooting & Deep Technical Reference:** See [docs/SYSTEM_AND_RECOVERY_GUIDE.md](docs/SYSTEM_AND_RECOVERY_GUIDE.md) for a full breakdown of every applied system tweak (Docker `/mnt/hdd/docker`, zram, BBR, Hyprland Lua IPC bridge, `dynamic-cursors` rebuilds, ACPI/TPM overrides) and step-by-step repair instructions.
+
 ## Features
 
 - One-command installation script (`./scripts/setup.sh`)
@@ -22,12 +24,16 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 ```text
 .
 ├── aur.txt
+├── docs
+│   └── SYSTEM_AND_RECOVERY_GUIDE.md
 ├── dotfiles
 │   ├── NetworkManager
 │   │   └── conf.d
 │   │       └── default-wifi-powersave-off.conf
 │   ├── bash
 │   │   └── .bashrc
+│   ├── docker
+│   │   └── daemon.json
 │   ├── earlyoom
 │   │   └── earlyoom
 │   ├── fastfetch
@@ -93,7 +99,8 @@ My personal Arch Linux dotfiles and setup scripts for quickly reproducing my Arc
 │   ├── systemd
 │   │   ├── disable-acpi-wakeup.service
 │   │   ├── systemd-pcrphase-sysinit.service.d
-│   │   └── systemd-pcrphase.service.d
+│   │   ├── systemd-pcrphase.service.d
+│   │   └── zram-generator.conf
 │   ├── user-dirs.dirs
 │   ├── wallpapers
 │   │   └── wallpaper.png
