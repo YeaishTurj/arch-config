@@ -239,3 +239,14 @@ hl.window_rule({
     size = "1100 650",
     center = true,
 })
+
+-- Xtreme Download Manager (XDM)
+hl.window_rule({
+    name = "xdm",
+    match = {
+        class = "(?i).*xdm.*",
+    },
+
+    float = true,
+    center = true,
+})
