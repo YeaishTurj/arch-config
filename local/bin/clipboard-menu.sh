@@ -83,7 +83,8 @@ unpin_item() {
     local hash
     hash=$(printf "%s" "$target" | sed -n 's/.*\[\([a-f0-9]\{8\}\)\]$/\1/p')
     if [ -n "$hash" ]; then
-        grep -v "^${hash}	" "$PIN_FILE" > "${PIN_FILE}.tmp" && mv "${PIN_FILE}.tmp" "$PIN_FILE"
+        grep -v "^${hash}	" "$PIN_FILE" > "${PIN_FILE}.tmp" || true
+        mv "${PIN_FILE}.tmp" "$PIN_FILE"
         notify-send -a "Clipboard" -i edit-delete "Unpinned" "Removed from pinned items" -t 1500
     fi
 }
