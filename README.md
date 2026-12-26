@@ -213,7 +213,7 @@ setup.sh
 ### Desktop Environment & UI
 
 - **Hyprland**: Modular Lua-configured Wayland compositor
-- **Hypridle**: Automated DPMS screen power management (5s display off on lock)
+- **Hypridle**: Automated DPMS screen power management (10s display off on lock)
 - **Hyprlock**: Tokyo Night lock screen with avatar and battery status
 - **Hyprpaper**: Fast wallpaper daemon
 - **Hyprsunset**: Smooth blue light / nightlight filter
@@ -259,12 +259,12 @@ setup.sh
 | Shortcut | Description |
 | :--- | :--- |
 | **`Super + Up / Down`** | Shift focus between primary and secondary display |
-| **`Super + Ctrl + Left / Right`** | Move active window between monitors |
+| **`Super + Ctrl + Left / Right`** or **`Super + Shift + Up / Down`** | Move active window between monitors |
 | **`Super + Left / Right`** | Switch to previous / next workspace |
 | **`Super + Shift + Left / Right`** | Move active window to previous / next workspace |
 | **`Super + Alt + Arrows`** | Swap window position with adjacent tiled window |
 | **`Ctrl + Alt + Arrows`** | Focus window directionally on current workspace |
-| **`Super + L`** | Lock screen (`hyprlock`) — turns display off after 5s idle |
+| **`Super + L`** | Lock screen (`hyprlock`) — turns display off after 10s idle |
 | **`Super + Q`** | Launch Kitty terminal |
 | **`Super + R`** | Launch Fuzzel app menu |
 | **`Super + E`** | Launch PCManFM file manager |

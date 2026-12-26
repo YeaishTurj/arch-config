@@ -209,7 +209,7 @@ To solve this transparently:
 ### Hypridle + Hyprlock (`dotfiles/hypr/hypridle.conf`)
 Configured behavior:
 - **On desktop (unlocked)**: Screen stays awake indefinitely when idle.
-- **Locked (`Super + L`)**: After **5 seconds** of inactivity, `hypridle` checks `condition_cmd = pidof hyprlock` (`condition_retry = 1`) and executes `hyprctl dispatch "hl.dsp.dpms('off')"`. Moving the mouse or pressing any key immediately triggers `hyprctl dispatch "hl.dsp.dpms('on')"`.
+- **Locked (`Super + L`)**: After **10 seconds** of inactivity, `hypridle` checks `condition_cmd = pidof hyprlock` (`condition_retry = 1`) and executes `hyprctl dispatch "hl.dsp.dpms('off')"`. Moving the mouse or pressing any key immediately triggers `hyprctl dispatch "hl.dsp.dpms('on')"`.
 - **Laptop lid**: Closing the physical lid suspends via `systemd-logind` default unless docked (`HandleLidSwitchDocked=ignore`).
 
 **Troubleshooting `hypridle`:**
