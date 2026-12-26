@@ -2,6 +2,12 @@
 ----    PLUGINS    ----
 -----------------------
 
+local enable_dynamic_cursors = false
+
+if not enable_dynamic_cursors then
+    return
+end
+
 -- Load the dynamic-cursors plugin directly via Hyprland's native Lua loader
 pcall(function()
     hl.plugin.load(os.getenv("HOME") .. "/.local/lib/hyprland/dynamic-cursors.so")

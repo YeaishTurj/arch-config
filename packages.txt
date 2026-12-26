@@ -61,6 +61,7 @@ hyprpicker
 wl-clipboard
 wtype
 cliphist
+wl-clip-persist
 numlockx
 nwg-look
 quickshell

@@ -147,6 +147,13 @@ hl.bind(mainMod .. " + CTRL + bracketright",
     hl.dsp.window.move({ monitor = "+1" })
 )
 
+hl.bind(mainMod .. " + SHIFT + up",
+    hl.dsp.window.move({ monitor = "-1" })
+)
+hl.bind(mainMod .. " + SHIFT + down",
+    hl.dsp.window.move({ monitor = "+1" })
+)
+
 --------------------------------------------------
 -- WINDOW SWAP
 --------------------------------------------------
