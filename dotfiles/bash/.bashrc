@@ -23,3 +23,6 @@ fi
 if [ -d "$HOME/.local/share/maven/apache-maven-3.9.9/bin" ]; then
     export PATH="$HOME/.local/share/maven/apache-maven-3.9.9/bin:$PATH"
 fi
+if [ -d "$HOME/.local/share/npm/bin" ]; then
+    export PATH="$HOME/.local/share/npm/bin:$PATH"
+fi

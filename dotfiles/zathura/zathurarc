@@ -6,6 +6,7 @@ set scroll-page-aware true
 # Navigation & zoom
 map <Left> navigate previous
 map <Right> navigate next
+map <Return> goto
 
 map Z adjust_window best-fit
 map z adjust_window width

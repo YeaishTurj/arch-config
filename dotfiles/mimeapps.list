@@ -16,6 +16,10 @@ image/webp=org.gnome.Loupe.desktop
 x-scheme-handler/claude=com.anthropic.Claude.desktop
 text/x-tex=featherpad.desktop
 x-scheme-handler/tldraw-offline=tldraw-offline.desktop
+x-scheme-handler/opencode=ai.opencode.desktop.desktop
+x-scheme-handler/antigravity=antigravity-app.desktop
+x-scheme-handler/mailto=google-chrome.desktop
+text/vnd.trolltech.linguist=featherpad.desktop
 
 [Added Associations]
 text/plain=featherpad.desktop;
@@ -27,4 +31,6 @@ image/svg+xml=org.gnome.Loupe.desktop;
 video/webm=mpv.desktop;
 image/webp=org.gnome.Loupe.desktop;
 text/x-tex=featherpad.desktop;
-inode/directory=mpv.desktop;
+x-scheme-handler/opencode=ai.opencode.desktop.desktop;
+x-scheme-handler/antigravity=antigravity.desktop;antigravity-app.desktop;
+text/vnd.trolltech.linguist=featherpad.desktop;
