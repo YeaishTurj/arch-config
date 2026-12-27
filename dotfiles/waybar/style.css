@@ -119,6 +119,7 @@ tooltip label {
 #custom-notification,
 #custom-clipboard,
 #custom-keyboard,
+#idle_inhibitor,
 #cpu,
 #memory,
 #backlight,
@@ -137,6 +138,7 @@ tooltip label {
 #custom-notification:hover,
 #custom-clipboard:hover,
 #custom-keyboard:hover,
+#idle_inhibitor:hover,
 #cpu:hover,
 #memory:hover,
 #backlight:hover,
@@ -176,6 +178,17 @@ tooltip label {
 #custom-keyboard {
   color: @yellow;
   font-size: 14px;
+}
+
+/* Idle Inhibitor (Keep Awake / Caffeine) */
+#idle_inhibitor {
+  color: @dim;
+  font-size: 14px;
+}
+
+#idle_inhibitor.activated {
+  color: @yellow;
+  background: @surface;
 }
 
 #custom-notification.dnd,

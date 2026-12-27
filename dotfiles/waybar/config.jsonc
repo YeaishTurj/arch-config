@@ -16,6 +16,7 @@
 
   "modules-right": [
     "group/tools",
+    "idle_inhibitor",
     "tray",
     "group/hardware",
     "backlight",
@@ -92,6 +93,16 @@
     "tooltip": true,
     "tooltip-format": "Virtual Keyboard\nClick to toggle on-screen keyboard",
     "on-click": "toggle-osk.sh"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Keep Awake: ON (auto dim/lock disabled)\nClick to disable",
+    "tooltip-format-deactivated": "Keep Awake: OFF (auto dim/lock enabled)\nClick to enable"
   },
 
   "custom/notification": {
