@@ -89,6 +89,20 @@ if [ -f "$SCRIPT_DIR/../dotfiles/systemd/zram-generator.conf" ]; then
     sudo cp "$SCRIPT_DIR/../dotfiles/systemd/zram-generator.conf" /etc/systemd/zram-generator.conf
 fi
 
+# Deploy journald size cap
+if [ -d "$SCRIPT_DIR/../dotfiles/systemd/journald.conf.d" ]; then
+    echo "==> Deploying journald configuration..."
+    sudo mkdir -p /etc/systemd/journald.conf.d
+    sudo cp -r "$SCRIPT_DIR/../dotfiles/systemd/journald.conf.d/"* /etc/systemd/journald.conf.d/
+    sudo systemctl restart systemd-journald 2>/dev/null || true
+fi
+
+# Deploy pacman configuration
+if [ -f "$SCRIPT_DIR/../dotfiles/pacman/pacman.conf" ]; then
+    echo "==> Deploying pacman configuration..."
+    sudo cp "$SCRIPT_DIR/../dotfiles/pacman/pacman.conf" /etc/pacman.conf
+fi
+
 # Deploy Docker data-root configuration if secondary HDD is mounted
 if [ -f "$SCRIPT_DIR/../dotfiles/docker/daemon.json" ] && [ -d "/mnt/hdd" ]; then
     echo "==> Deploying Docker daemon.json (/mnt/hdd/docker)..."
